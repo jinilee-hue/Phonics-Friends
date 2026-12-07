@@ -641,14 +641,9 @@
   function renderFan() {
     $('#fan').innerHTML = '<i class="afloor"></i><div class="aspin">' + window.GAMES.map((g, i) => {
       const [, name] = nameParts(g);
-      return `<div class="fcard" style="--d:${i};--c:${g.color};--a:${(i * 360 / window.GAMES.length).toFixed(2)}deg"><div class="flip"><div class="face" style="${faceStyle(g)}"><img class="hero" src="${g.hero}" alt="" draggable="false"><span class="shine"></span><div class="ctext"><b>${name}</b></div></div>`
-        + `<div class="face back" style="${faceStyle(g)}"><img class="shot" src="${g.img}" alt="" draggable="false"><div class="ctext"><b>${name}</b></div></div></div></div>`;
+      return `<div class="fcard" style="--d:${i};--c:${g.color};--a:${(i * 360 / window.GAMES.length).toFixed(2)}deg"><div class="face" style="${faceStyle(g)}"><img class="hero" src="${g.hero}" alt="" draggable="false"><span class="shine"></span><div class="ctext"><b>${name}</b></div></div></div>`;
     }).join('') + '</div>';
   }
-  // touch: a tap on a ring card stops the ring and turns the card (hover does it with a mouse); a second tap lets it go
-  document.addEventListener('pointerup', e => { const c = e.target.closest && e.target.closest('.fcard'); if (!c || e.pointerType === 'mouse') return;
-    document.querySelectorAll('.fcard.turned').forEach(o => { if (o !== c) o.classList.remove('turned'); });
-    c.classList.toggle('turned'); });   // fcard-tap
   function doLogin(via) {
     const id = via === 'id' ? $('#lid').value.trim().slice(0, 40) : '';
     $('#lpw').value = ''; $('#lid').value = '';      // mock: the password is never read, kept or logged

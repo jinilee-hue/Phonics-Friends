@@ -277,12 +277,10 @@ input { font: inherit; color: inherit; user-select: text; -webkit-user-select: t
 .afloor { position: absolute; left: calc(var(--fu) * -42); top: calc(var(--fu) * 16); width: calc(var(--fu) * 84); height: calc(var(--fu) * 12); border-radius: 50%;
   background: radial-gradient(closest-side, var(--shade), transparent); }
 .fcard { position: absolute; left: calc(var(--fu) * -12); top: calc(var(--fu) * -12.7); width: calc(var(--fu) * 24); height: calc(var(--fu) * 25.4);
-  transform: rotateY(var(--a)) translateZ(calc(var(--fu) * 36)); backface-visibility: hidden; -webkit-backface-visibility: hidden;
-  perspective: calc(var(--fu) * 240); }   /* flat card: its flip is drawn inside it, the whole card hides on the far side of the ring */
+  transform: rotateY(var(--a)) translateZ(calc(var(--fu) * 36)); backface-visibility: hidden; -webkit-backface-visibility: hidden; }   /* hides on the far side of the ring */
 /* inside the turning ring the card (not its face) is the size container for the face's cq units: a container face made Chrome clip the
-   hero at the card top. The lift on hover scales the whole card (its own transform) — a scaled flip inside the card got cut at the card's
-   old edges. The coloured shadow sits under the face. */
-.fcard { container-type: inline-size; transition: transform .7s cubic-bezier(.2, 1.25, .35, 1); }
+   hero at the card top. The coloured shadow sits under the face. */
+.fcard { container-type: inline-size; transition: translate .4s cubic-bezier(.2, 1.4, .4, 1); }
 .fcard .face { container-type: normal; box-shadow: none; }
 .fcard .hero { animation: float 3.6s ease-in-out infinite; animation-delay: calc(var(--d) * -.45s); }
 .fcard::before { content: ''; position: absolute; inset: 0; border-radius: 9% / 8.6%;
@@ -656,21 +654,12 @@ input { font: inherit; color: inherit; user-select: text; -webkit-user-select: t
 /* login card: the Outfit 800 lockup at 84 px was wider than the card */
 .lword pf-brand { --s: 62px; }
 
-/* login ring: hover (or tap) stops the ring, lifts the card and turns it to show the game's title screen
-   (user 2026-12-07: "hover시 살짝 커지면서 뒤집힌다던가"). Back faces stay hidden unless turned, so the far side of the ring
-   never shows title screens. */
-.fan .fcard { pointer-events: auto; cursor: pointer; }
-.fan:hover .aspin, .aspin:has(.turned) { animation-play-state: paused; }
-.fcard .flip { position: absolute; inset: 0; transform-style: preserve-3d; transition: transform .7s cubic-bezier(.2, 1.25, .35, 1); }
-.fcard .face { backface-visibility: hidden; -webkit-backface-visibility: hidden; }
-.fcard .face.back { transform: rotateY(180deg); visibility: hidden; transition: visibility 0s .35s; }
-.fcard.turned .face.back { visibility: visible; transition-delay: 0s; }
-.fcard.turned .flip { transform: rotateY(180deg); }
-.fcard.turned { transform: rotateY(var(--a)) translateZ(calc(var(--fu) * 36)) scale(1.12); }
-@media (hover: hover) { .fcard:hover .flip { transform: rotateY(180deg); } .fcard:hover .face.back { visibility: visible; transition-delay: 0s; }
-  .fcard:hover { transform: rotateY(var(--a)) translateZ(calc(var(--fu) * 36)) scale(1.12); } }
-.fcard .face.back .shot { position: absolute; left: 7%; right: 7%; top: 7%; width: 86%; aspect-ratio: 16 / 10; object-fit: cover; border-radius: 6cqw; box-shadow: 0 1.4cqw 3cqw var(--shade2); }
-@media (prefers-reduced-motion: reduce) { .aspin, .fan { animation: none; } .fcard .flip { transition: none; } }
+/* login ring: hover stops the ring and lifts that card a little (no flip — user 2026-12-08 "카드 뒤집는건 빼자").
+   The lift uses translate, not a new transform: scaling the card's transform made Chrome clip the hero at the card top again. */
+.fan .fcard { pointer-events: auto; }
+.fan:hover .aspin { animation-play-state: paused; }
+@media (hover: hover) { .fcard:hover { translate: 0 calc(var(--fu) * -1.6); } }
+@media (prefers-reduced-motion: reduce) { .aspin, .fan { animation: none; } .fcard { transition: none; } }
 /* phones: no room beside the two-column card — the ring steps aside, the card goes back to the middle */
 @media (orientation: landscape) and (max-height: 500px) and (pointer: coarse) { .fan { display: none; } .lcard { right: auto; left: 50%; translate: -50% -50%; } }
 /* the logo friend jumps ~64 % of the symbol above it — 4:3 tablets need a little more room above the header logo */

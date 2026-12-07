@@ -105,7 +105,7 @@
 <div class="wrap">
   <header>
     <h1>A 로그인 · 배치·모션 시안 6종</h1>
-    <p>A안(흰 캔버스 + 게임 색 카드) 톤은 그대로 두고 배치와 움직임만 다르게 했습니다. 모두 실제로 움직이며, 카드에 마우스를 올려 볼 수 있습니다. 고르면 <a href="a.html?reset&v=96fd668f">A안</a> 로그인에 넣습니다.</p>
+    <p>A안(흰 캔버스 + 게임 색 카드) 톤은 그대로 두고 배치와 움직임만 다르게 했습니다. 모두 실제로 움직이며, 카드에 마우스를 올려 볼 수 있습니다. 고르면 <a href="a.html?reset&v=0c3cf34c">A안</a> 로그인에 넣습니다.</p>
   </header>
   <div class="opts" id="opts"></div>
 </div>
@@ -121,8 +121,8 @@
   const card = (g, extra = '', style = '') => `<div class="gc ${extra}" style="--c:${g.color};${style}"><img src="${g.hero}" alt=""><b>${g.title}</b></div>`;
   const pick = n => Array.from({ length: n }, (_, i) => G[i % G.length]);
   const OPTS = [
-    { name: '지금 A안 (3번 적용)', desc: '실제 A안 화면이에요. 3번 3D 회전 캐러셀을 넣었어요 — 마우스를 올리면 고리가 멈추고 그 카드가 커지며 뒤집혀 게임 타이틀 화면이 보여요(폰은 고리 없이 로그인 카드만).', cls: 'v1',
-      html: () => `<iframe class="live" src="a.html?login&v=96fd668f" title="A 로그인 (실제 화면)"></iframe>` },
+    { name: '지금 A안 (3번 적용)', desc: '실제 A안 화면이에요. 3번 3D 회전 캐러셀을 넣었어요 — 마우스를 올리면 고리가 멈추고 그 카드가 살짝 떠올라요(뒤집기는 뺐어요, 폰은 고리 없이 로그인 카드만).', cls: 'v1',
+      html: () => `<iframe class="live" src="a.html?login&v=0c3cf34c" title="A 로그인 (실제 화면)"></iframe>` },
     { name: '무한 카드 벽', desc: '비스듬한 카드 벽 3줄이 서로 반대 방향으로 끝없이 흘러가고, 로그인 카드 주변은 흰 빛으로 비워요. 카드에 마우스를 올리면 살짝 커져요.', cls: 'v2',
       html: () => `<div class="wall">${[0, 1, 2].map(r => `<div class="row ${r % 2 ? 'r' : ''}">${[...pick(9), ...pick(9)].map((g, i) => card(G[(i + r * 3) % G.length])).join('')}</div>`).join('')}</div><div class="veil"></div>${loginCard()}` },
     { name: '3D 회전 캐러셀 + 오른쪽 로그인 (A안 적용)', desc: '화면을 반으로 나눠 왼쪽에서 게임 카드 9장이 3D 고리로 천천히 돌고, 오른쪽에 로그인 카드. 게임을 구경하는 느낌이 가장 커요.', cls: 'v3',
