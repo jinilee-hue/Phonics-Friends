@@ -1,6 +1,7 @@
 /* Phonics Friends — shared brand (symbol + wordmark) for every 시안. User 2026-12-07: name "Phonics Friends",
    wordmark = round type (titles option 5), symbol = app tile the three Classmate friends take turns popping out of; the tile
-   takes a lighter tint of each friend's own colour ("캐릭터와 비슷한게 더 나아").
+   takes a lighter tint of each friend's own colour ("캐릭터와 비슷한게 더 나아"). Every 3 s the tile flips like a card and the next friend
+   is there when it turns back; the friends stay standing in the tile (head above it) instead of rising/sinking through it.
    It is a web component with Shadow DOM, so no page CSS (.logo img, .brand i, …) can reach inside it.
      <pf-brand kind="lock|sym|word" size="64" tone="light|dark|pop" word="30"></pf-brand>
      or any element with data-brand / data-size / data-tone / data-word → Brand.render() puts a <pf-brand> inside it.
@@ -21,32 +22,25 @@ window.Brand = (() => {
   * { box-sizing: border-box; margin: 0; padding: 0; }
   .lock { display: inline-flex; align-items: center; gap: calc(var(--s) * .26); }
   .sym { position: relative; display: block; width: var(--s); height: var(--s); flex: none; }
+  .sym { perspective: calc(var(--s) * 5); }
+  .turn { position: absolute; inset: 0; animation: turn ${T / 3}s cubic-bezier(.45, 0, .2, 1) infinite; }
   .tile { position: absolute; inset: 0; border-radius: 27%; overflow: hidden; isolation: isolate;
-    box-shadow: inset 0 calc(var(--s) * .045) 0 rgba(255, 255, 255, .5), inset 0 calc(var(--s) * -.06) 0 rgba(0, 0, 0, .12), 0 calc(var(--s) * .05) 0 rgba(0, 0, 0, .16), 0 calc(var(--s) * .09) calc(var(--s) * .12) rgba(20, 30, 60, .24);
-    animation: land ${T / 3}s cubic-bezier(.3, .7, .4, 1) infinite; }
-  .bg { position: absolute; inset: 0; z-index: -1; display: block; background: radial-gradient(120% 95% at 30% 12%, var(--a), var(--b) 58%, var(--d)); opacity: 0;
-    animation: bg ${T}s linear infinite; animation-delay: calc((var(--i) - 3) * ${T / 3}s); }
+    box-shadow: inset 0 calc(var(--s) * .045) 0 rgba(255, 255, 255, .5), inset 0 calc(var(--s) * -.06) 0 rgba(0, 0, 0, .12), 0 calc(var(--s) * .05) 0 rgba(0, 0, 0, .16), 0 calc(var(--s) * .09) calc(var(--s) * .12) rgba(20, 30, 60, .24); }
+  .bg { position: absolute; inset: 0; z-index: -1; display: block; background: radial-gradient(120% 95% at 30% 12%, var(--a), var(--b) 58%, var(--d));
+    animation: show ${T}s linear infinite; animation-delay: calc((var(--i) - 3) * ${T / 3}s); }
   .l { position: absolute; z-index: 0; display: block; font: 400 calc(var(--s) * .22)/1 'Lilita One', 'Fredoka', sans-serif; color: rgba(255, 255, 255, .4);
     left: var(--x); top: 100%; animation: drift 6s linear infinite; animation-delay: var(--dl); }
-  .ch { position: absolute; display: block; left: -2%; bottom: -4%; width: 104%; height: auto; max-width: none; transform-origin: 50% 100%; transform: translateY(112%);
+  .ch { position: absolute; display: block; left: -2%; bottom: -4%; width: 104%; height: auto; max-width: none; transform-origin: 50% 100%;
     filter: drop-shadow(0 calc(var(--s) * .025) calc(var(--s) * .03) rgba(0, 0, 0, .28)); pointer-events: none; user-select: none; -webkit-user-drag: none;
-    animation: rise ${T}s cubic-bezier(.3, .7, .4, 1) infinite; animation-delay: calc((var(--i) - 3) * ${T / 3}s); }
+    animation: show ${T}s linear infinite, idle ${T}s ease-in-out infinite; animation-delay: calc((var(--i) - 3) * ${T / 3}s); }
   .out { position: absolute; inset: 0; clip-path: inset(-200% -60% 100% -60%); pointer-events: none; }   /* only the part above the tile's top edge */
-  /* each friend: pops up at 0–11 %, idles, then ducks slowly (30–37 %) while the next friend is already popping up at 33.3 %,
-     drawn on top — the tile is never empty (user 2026-12-07: "내려올때 틀이 다 보이는데") */
-  @keyframes rise {
-    0% { transform: translateY(112%); z-index: 3; }
-    4% { transform: translateY(-16%) scale(.93, 1.08); }
-    7% { transform: translateY(3%) scale(1.07, .93); }
-    9.5% { transform: translateY(-2%) scale(.99, 1.01); }
-    11% { transform: translateY(0); }
-    19% { transform: translateY(-4%); }
-    26% { transform: translateY(0); }
-    30% { transform: translateY(-6%) scale(.97, 1.03); z-index: 3; animation-timing-function: cubic-bezier(.55, 0, .8, .45); }
-    31% { z-index: 1; }
-    37.5%, 100% { transform: translateY(112%) scale(1); z-index: 1; } }
-  @keyframes bg { 0%, 33.25% { opacity: 1; } 33.45%, 99.85% { opacity: 0; } 100% { opacity: 1; } }   /* near-instant switch: a crossfade of two hues turned the tile grey */
-  @keyframes land { 0%, 10%, 100% { transform: none; } 4% { transform: scale(1.04, .95); } 7% { transform: scale(.98, 1.02); } }
+  /* each friend owns one third of the cycle; it always stands in the tile (feet hidden by the tile bottom, head above the top) —
+     no rising or sinking through the frame (user 2026-12-07: "틀 위로 캐릭터가 올라갔다올때 틀이 다 보여서 어색해") */
+  @keyframes show { 0%, 33.32% { opacity: 1; } 33.34%, 100% { opacity: 0; } }
+  @keyframes idle { 0% { transform: scale(.94, 1.05); } 4% { transform: scale(1.04, .96); } 8% { transform: scale(.99, 1.01); } 11% { transform: none; }
+    20% { transform: scale(1.015, .985) rotate(-1.5deg); } 28% { transform: rotate(1deg); } 33.3%, 100% { transform: none; } }
+  /* the whole tile turns like a card: edge-on (90°) exactly at the friend/colour switch, so the swap is never seen */
+  @keyframes turn { 0% { transform: rotateY(-90deg); } 9% { transform: rotateY(10deg); } 14% { transform: rotateY(-3deg); } 18%, 90% { transform: rotateY(0deg); } 100% { transform: rotateY(90deg); } }
   @keyframes drift { from { transform: translateY(0) rotate(-8deg); opacity: 0; } 20% { opacity: 1; } 80% { opacity: 1; } to { transform: translateY(calc(var(--s) * -1.3)) rotate(8deg); opacity: 0; } }
   .word { display: block; font-size: var(--w); font-family: var(--pf-font, 'Fredoka', 'Baloo 2', 'Pretendard', system-ui, sans-serif); font-weight: var(--pf-weight, 700);
     line-height: 1; letter-spacing: var(--pf-ls, -.01em); text-transform: var(--pf-tt, none); font-style: var(--pf-fs, normal); white-space: nowrap; color: var(--ink); }   /* type per 시안: --pf-font/-weight/-ls/-tt/-fs */
@@ -57,14 +51,14 @@ window.Brand = (() => {
     --sh: .045em 0 0 #fff, -.045em 0 0 #fff, 0 .045em 0 #fff, 0 -.045em 0 #fff, .033em .033em 0 #fff, -.033em .033em 0 #fff, .033em -.033em 0 #fff, -.033em -.033em 0 #fff, 0 .12em 0 rgba(27, 42, 74, .25); }
   .word { color: var(--pf-ink, var(--ink)); text-shadow: var(--pf-sh, var(--sh)); }
   @media (prefers-reduced-motion: reduce) {
-    .tile, .bg, .ch, .l { animation: none !important; }
-    .bg.f0 { opacity: 1; } .ch.f0 { transform: none; } }`;
+    .turn, .bg, .ch, .l { animation: none !important; }
+    .bg:not(.f0), .ch:not(.f0) { opacity: 0; } }`;
   const LETTERS = [['a', '8%', '0s'], ['b', '64%', '-1.5s'], ['m', '34%', '-3s'], ['s', '76%', '-4.5s'], ['t', '18%', '-2.2s']];
   const img = (f, i) => `<img class="ch f${i}" style="--i:${i}" src="${BASE}assets/chars/${f.id}-jump.webp" alt="" draggable="false">`;
-  const symHTML = px => `<span class="sym" part="symbol"><span class="tile">
+  const symHTML = px => `<span class="sym" part="symbol"><span class="turn"><span class="tile">
       ${FR.map((f, i) => `<i class="bg f${i}" style="--i:${i};--a:${f.a};--b:${f.b};--d:${f.d}"></i>`).join('')}
       ${px >= 56 ? LETTERS.map(([l, x, dl]) => `<i class="l" style="--x:${x};--dl:${dl}">${l}</i>`).join('') : ''}
-      ${FR.map(img).join('')}</span><span class="out">${FR.map(img).join('')}</span></span>`;
+      ${FR.map(img).join('')}</span><span class="out">${FR.map(img).join('')}</span></span></span>`;
   const wordHTML = () => `<span class="word">Phonics <em>Friends</em></span>`;
 
   class PFBrand extends HTMLElement {

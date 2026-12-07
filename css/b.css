@@ -980,3 +980,6 @@ img { display: block; -webkit-user-drag: none; }
   .lring { --cw: calc(var(--u) * 13); --ch: calc(var(--u) * 17); --R: calc(var(--u) * 76); perspective-origin: 50% 30%; }
   .lring-tilt { top: 62%; }
 }
+
+/* the grid floor stays still (user 2026-12-07: "밑에 바닥에 모션 그거 자꾸 눈에 거슬리는데") */
+.floor .plane { animation: none; }
