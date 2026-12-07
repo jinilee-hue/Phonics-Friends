@@ -17,3 +17,10 @@ for page in sorted(glob.glob('*.html')):
         return f'{attr}="{path}?{"&".join(params + ["v=" + v])}"'
     n = pat.sub(fix, s)
     if n != s: open(page, 'w').write(n); print('bumped', page)
+
+# flows.html builds its <img> URLs in JS: stamp one version for the whole assets/flows folder into <meta name="flows-v">
+_h = hashlib.md5(b''.join(open(f, 'rb').read() for f in sorted(glob.glob('assets/flows/*.webp')))).hexdigest()[:8]
+_s = open('flows.html').read()
+_n = re.sub(r'<meta name="flows-v" content="[^"]*">', f'<meta name="flows-v" content="?v={_h}">', _s) if '<meta name="flows-v"' in _s \
+     else _s.replace('<meta charset="utf-8">', f'<meta charset="utf-8">\n<meta name="flows-v" content="?v={_h}">', 1)
+if _n != _s: open('flows.html', 'w').write(_n); print('bumped flows images', _h)
