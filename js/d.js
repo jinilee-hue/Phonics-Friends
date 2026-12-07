@@ -18,13 +18,13 @@
   /* ── data ─────────────────────────────────────────── */
   // item anchor per character, in % of the character image box (x, y = item centre; w = % of box width)
   const CHARS = {
-    bobo: { name: 'BOBO', img: 'assets/chars/bobo-point.webp', face: 'assets/chars/bobo-face.webp', jump: 'assets/chars/bobo-jump.webp', stand: 'assets/chars/bobo.webp',
+    bobo: { name: 'BOBO', img: 'assets/chars/bobo-point.webp', face: 'assets/chars/bobo-face.webp', jump: 'assets/chars/bobo-jump.webp', stand: 'assets/chars/bobo-plain.webp',
       pos: { head: { x: 52, y: 7, w: 34, r: -8 }, chest: { x: 44, y: 54, w: 19 }, hand: { x: 100, y: 21, w: 34, r: 8 }, side: { x: 12, y: 91, w: 28, r: -6 },
         side2: { x: 92, y: 91, w: 26, r: 6 }, back: { x: 50, y: 25, w: 110, back: 1 }, float: { x: 84, y: -3, w: 20, float: 1 }, aura: { x: 8, y: 26, w: 26, float: 1 } } },
-    tata: { name: 'TATA', img: 'assets/chars/tata-book.webp', face: 'assets/chars/tata-face.webp', jump: 'assets/chars/tata-jump.webp', stand: 'assets/chars/tata.webp',
+    tata: { name: 'TATA', img: 'assets/chars/tata-book.webp', face: 'assets/chars/tata-face.webp', jump: 'assets/chars/tata-jump.webp', stand: 'assets/chars/tata-plain.webp',
       pos: { head: { x: 49, y: 6, w: 44, r: -4 }, chest: { x: 76, y: 45, w: 22 }, hand: { x: 106, y: 30, w: 42, r: 8 }, side: { x: 8, y: 91, w: 36, r: -6 },
         side2: { x: 96, y: 91, w: 34, r: 6 }, back: { x: 50, y: 24, w: 135, back: 1 }, float: { x: 92, y: -1, w: 26, float: 1 }, aura: { x: 2, y: 28, w: 32, float: 1 } } },
-    nunu: { name: 'NUNU', img: 'assets/chars/nunu-book.webp', face: 'assets/chars/nunu-face.webp', jump: 'assets/chars/nunu-jump.webp', stand: 'assets/chars/nunu.webp',
+    nunu: { name: 'NUNU', img: 'assets/chars/nunu-book.webp', face: 'assets/chars/nunu-face.webp', jump: 'assets/chars/nunu-jump.webp', stand: 'assets/chars/nunu-plain.webp',
       pos: { head: { x: 58, y: 9, w: 32, r: 4 }, chest: { x: 84, y: 44, w: 19 }, hand: { x: 105, y: 32, w: 36, r: 8 }, side: { x: 10, y: 91, w: 30, r: -6 },
         side2: { x: 94, y: 91, w: 28, r: 6 }, back: { x: 56, y: 22, w: 115, back: 1 }, float: { x: 96, y: 1, w: 22, float: 1 }, aura: { x: 4, y: 28, w: 28, float: 1 } } },
   };
@@ -268,11 +268,11 @@
       return `<span class="cd lgc" style="--gcol:${g.color};--rot:${rot[i]}deg;--dl:${(i * .07).toFixed(2)}s"><img class="gh" src="${g.hero}" alt=""><b class="ttl2">${g.title}</b></span>`; }).join('');
     // background wall (user 2026-12-08): game-card columns flowing up / down in turn; every other slot is left empty, offset per
     // column, so the wall reads as a light checkerboard instead of a packed grid. Each column is doubled for a seamless loop.
-    const COLS = 9, SLOTS = 6, GS = window.GAMES;
+    const COLS = 10, SLOTS = 10, GS = window.GAMES;   // 10 slots: one set stays taller than a 4:3 screen
     $('#lWall').innerHTML = Array.from({ length: COLS }, (_, c) => {
       const slots = Array.from({ length: SLOTS }, (_, k) => (k + c) % 2 ? '<i class="wgap"></i>' : (() => { const g = GS[(c * 4 + k * 3) % GS.length];
         return `<span class="cd wc" style="--gcol:${g.color}"><img class="gh" src="${g.hero}" alt="" loading="lazy"><b class="ttl2">${g.title}</b></span>`; })()).join('');
-      return `<div class="wcol ${c % 2 ? 'dn' : ''}" style="--wd:${(44 + (c % 3) * 6)}s">${slots}${slots}</div>`; }).join('');
+      return `<div class="wcol ${c % 2 ? 'dn' : ''}" style="--wd:${(60 + (c % 3) * 8)}s">${slots}${slots}</div>`; }).join('');
   }
   function render(swap) { renderTop(); renderBody(swap); renderToday(); renderLv(); renderRoster(); renderPack(); }
 
@@ -432,7 +432,7 @@
       `<img src="${CHARS[S.char].face}" alt="">왼쪽 위 아이 이름`, `${ic('i-play')}오늘 카드 1·2·3 · PLAY`, `${ic('i-mic')}말하기 게임 첫 화면`,
       `${ic('i-gear')}오른쪽 위 톱니바퀴`, `${ic('i-two')}Together 카드`];
     return `<div class="pguide"><ol class="gsteps">${PG.appSteps.map((s, i) => `<li><span class="hn">${i + 1}</span><div><b>${s.t}</b><p>${s.d}</p>${where[i] ? `<span class="where">${where[i]}</span>` : ''}</div></li>`).join('')}</ol>
-      <div class="replay"><div class="rv"><img src="assets/chars/bobo.webp" alt=""><img src="assets/chars/nunu.webp" alt=""><img src="assets/chars/tata.webp" alt=""></div>
+      <div class="replay"><div class="rv"><img src="assets/chars/bobo-plain.webp" alt=""><img src="assets/chars/nunu-plain.webp" alt=""><img src="assets/chars/tata-plain.webp" alt=""></div>
         <b>처음 안내 다시 보기</b><div class="dots">${ONB.map((_, i) => `<i class="${i === 0 ? 'on' : ''}"></i>`).join('')}</div>
         <button class="gbtn" data-act="replay">${ic('i-replay')}안내 ${ONB.length}장 보기</button></div></div>`;
   }

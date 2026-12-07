@@ -265,13 +265,29 @@ input { font: inherit; color: inherit; user-select: text; -webkit-user-select: t
 .login { background:
   radial-gradient(calc(var(--u) * 70) calc(var(--u) * 50) at 12% 100%, color-mix(in srgb, var(--kid-tata) 12%, transparent), transparent 70%),
   radial-gradient(calc(var(--u) * 70) calc(var(--u) * 50) at 88% 100%, color-mix(in srgb, var(--kid-nunu) 11%, transparent), transparent 70%), var(--canvas); }
-.fan { position: absolute; inset: 0; z-index: 1; pointer-events: none; }
-.fcard { position: absolute; left: calc(50% + var(--x)); top: calc(50% + var(--y)); width: calc(var(--fu) * 24); height: calc(var(--fu) * 25.4);
-  translate: -50% -50%; rotate: calc(var(--r) * 1deg); transform-origin: 50% 50%; animation: fanIn .9s var(--ease) backwards; animation-delay: calc(var(--d) * 70ms + 120ms); }
-@keyframes fanIn { from { translate: calc(-50% - var(--x) * .55) calc(-50% - var(--y) * .4 + var(--fu) * 16); rotate: 0deg; opacity: 0; } }
-.fcard .face { box-shadow: 0 calc(var(--fu) * 2) calc(var(--fu) * 3.6) calc(var(--fu) * -1) color-mix(in srgb, var(--c) 70%, transparent), inset 0 1px 0 var(--glint); }
+/* login: the nine game cards turn slowly on a 3D ring left of the login card (user 2026-12-08: alogin.html option 3).
+   The ring is sized from the room left of the card (cq units of .login), so it never runs under the card. */
+.login { container-type: size; --lw: max(340px, calc(var(--u) * 54)); --lr: calc(var(--u) * 11);
+  --fu: min(calc((100cqw - var(--lw) - var(--lr) - var(--u) * 8) / 94), calc(100cqh * .34 / 25.4)); }
+.fan { position: absolute; z-index: 1; left: calc((100cqw - var(--lw) - var(--lr)) / 2); top: 52%; width: 0; height: 0;
+  perspective: calc(var(--fu) * 160); pointer-events: none; animation: ringIn 1s var(--ease) .1s backwards; }
+@keyframes ringIn { from { opacity: 0; translate: 0 calc(var(--fu) * 6); } }
+.aspin { position: absolute; left: 0; top: 0; transform-style: preserve-3d; animation: aspin 40s linear infinite; }
+@keyframes aspin { from { transform: rotateY(0deg); } to { transform: rotateY(-360deg); } }
+.afloor { position: absolute; left: calc(var(--fu) * -42); top: calc(var(--fu) * 16); width: calc(var(--fu) * 84); height: calc(var(--fu) * 12); border-radius: 50%;
+  background: radial-gradient(closest-side, var(--shade), transparent); }
+.fcard { position: absolute; left: calc(var(--fu) * -12); top: calc(var(--fu) * -12.7); width: calc(var(--fu) * 24); height: calc(var(--fu) * 25.4);
+  transform: rotateY(var(--a)) translateZ(calc(var(--fu) * 36)); backface-visibility: hidden; -webkit-backface-visibility: hidden;
+  perspective: calc(var(--fu) * 240); }   /* flat card: its flip is drawn inside it, the whole card hides on the far side of the ring */
+/* inside the turning ring the card (not its face) is the size container for the face's cq units: a container face made Chrome clip the
+   hero at the card top. The lift on hover scales the whole card (its own transform) — a scaled flip inside the card got cut at the card's
+   old edges. The coloured shadow sits under the face. */
+.fcard { container-type: inline-size; transition: transform .7s cubic-bezier(.2, 1.25, .35, 1); }
+.fcard .face { container-type: normal; box-shadow: none; }
 .fcard .hero { animation: float 3.6s ease-in-out infinite; animation-delay: calc(var(--d) * -.45s); }
-.lcard { position: absolute; z-index: 20; left: 50%; top: 50%; translate: -50% -50%; width: max(340px, calc(var(--u) * 54)); max-height: calc(100% - var(--u) * 4);
+.fcard::before { content: ''; position: absolute; inset: 0; border-radius: 9% / 8.6%;
+  box-shadow: 0 calc(var(--fu) * 2) calc(var(--fu) * 3.6) calc(var(--fu) * -1) color-mix(in srgb, var(--c) 70%, transparent); }
+.lcard { position: absolute; z-index: 20; left: auto; right: var(--lr); top: 50%; translate: 0 -50%; width: var(--lw); max-height: calc(100% - var(--u) * 4);
   padding: calc(var(--u) * 4.4) calc(var(--u) * 4.4) calc(var(--u) * 3.4); background: var(--white); border-radius: calc(var(--u) * 4.4);
   box-shadow: 0 calc(var(--u) * 3) calc(var(--u) * 9) var(--shade2), 0 0 0 1px var(--line);
   display: grid; gap: calc(var(--u) * 1.4); font-family: var(--ko); animation: rise .6s var(--ease) .1s backwards; }
@@ -640,18 +656,22 @@ input { font: inherit; color: inherit; user-select: text; -webkit-user-select: t
 /* login card: the Outfit 800 lockup at 84 px was wider than the card */
 .lword pf-brand { --s: 62px; }
 
-/* login fan: cards float a little; hover (or tap) lifts the card and turns it to show the game's title screen
-   (user 2026-12-07: "로그인 카드 모션도 마우스 hover시 살짝 커지면서 뒤집힌다던가") */
-.fan .fcard { pointer-events: auto; cursor: pointer; perspective: calc(var(--fu) * 120); animation: fanIn .9s var(--ease) backwards, fanBob 5s ease-in-out infinite;
-  animation-delay: calc(var(--d) * 70ms + 120ms), calc(var(--d) * -.6s); }
-@keyframes fanBob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(calc(var(--fu) * -1.4)); } }
+/* login ring: hover (or tap) stops the ring, lifts the card and turns it to show the game's title screen
+   (user 2026-12-07: "hover시 살짝 커지면서 뒤집힌다던가"). Back faces stay hidden unless turned, so the far side of the ring
+   never shows title screens. */
+.fan .fcard { pointer-events: auto; cursor: pointer; }
+.fan:hover .aspin, .aspin:has(.turned) { animation-play-state: paused; }
 .fcard .flip { position: absolute; inset: 0; transform-style: preserve-3d; transition: transform .7s cubic-bezier(.2, 1.25, .35, 1); }
 .fcard .face { backface-visibility: hidden; -webkit-backface-visibility: hidden; }
-.fcard .face.back { transform: rotateY(180deg); }
+.fcard .face.back { transform: rotateY(180deg); visibility: hidden; transition: visibility 0s .35s; }
+.fcard.turned .face.back { visibility: visible; transition-delay: 0s; }
+.fcard.turned .flip { transform: rotateY(180deg); }
+.fcard.turned { transform: rotateY(var(--a)) translateZ(calc(var(--fu) * 36)) scale(1.12); }
+@media (hover: hover) { .fcard:hover .flip { transform: rotateY(180deg); } .fcard:hover .face.back { visibility: visible; transition-delay: 0s; }
+  .fcard:hover { transform: rotateY(var(--a)) translateZ(calc(var(--fu) * 36)) scale(1.12); } }
 .fcard .face.back .shot { position: absolute; left: 7%; right: 7%; top: 7%; width: 86%; aspect-ratio: 16 / 10; object-fit: cover; border-radius: 6cqw; box-shadow: 0 1.4cqw 3cqw var(--shade2); }
-.fcard:hover, .fcard.turned { z-index: 80 !important; }
-.fcard:hover .flip, .fcard.turned .flip { transform: scale(1.12) rotateY(180deg); }
-@media (hover: none) { .fcard:hover .flip { transform: none; } .fcard.turned .flip { transform: scale(1.12) rotateY(180deg); } }
-@media (prefers-reduced-motion: reduce) { .fan .fcard { animation: none; } .fcard .flip { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .aspin, .fan { animation: none; } .fcard .flip { transition: none; } }
+/* phones: no room beside the two-column card — the ring steps aside, the card goes back to the middle */
+@media (orientation: landscape) and (max-height: 500px) and (pointer: coarse) { .fan { display: none; } .lcard { right: auto; left: 50%; translate: -50% -50%; } }
 /* the logo friend jumps ~64 % of the symbol above it — 4:3 tablets need a little more room above the header logo */
 @media (max-aspect-ratio: 3/2) and (min-height: 600px) { #brand { position: relative; top: 6px; } }

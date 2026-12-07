@@ -637,31 +637,18 @@
   })();
 
   /* ── login (mock) ──────────────────────────────────── */
-  const FAN = [['phonics-run', -51], ['toy-catch', -39], ['croco', -27], ['puzzle', -15], ['eye-catch', 15], ['phonics-match', 27], ['magic-block', 39], ['ring-ding-dong', 51]];
+  // login: all nine games on a slowly turning 3D ring (layout is pure CSS, sized from the room left of the login card)
   function renderFan() {
-    $('#fan').innerHTML = FAN.map(([id, a], i) => {
-      const g = G(id), [, name] = nameParts(g);
-      return `<div class="fcard" data-a="${a}" style="--d:${i}"><div class="flip"><div class="face" style="${faceStyle(g)}"><img class="hero" src="${g.hero}" alt="" draggable="false"><span class="shine"></span><div class="ctext"><b>${name}</b></div></div>`
+    $('#fan').innerHTML = '<i class="afloor"></i><div class="aspin">' + window.GAMES.map((g, i) => {
+      const [, name] = nameParts(g);
+      return `<div class="fcard" style="--d:${i};--c:${g.color};--a:${(i * 360 / window.GAMES.length).toFixed(2)}deg"><div class="flip"><div class="face" style="${faceStyle(g)}"><img class="hero" src="${g.hero}" alt="" draggable="false"><span class="shine"></span><div class="ctext"><b>${name}</b></div></div>`
         + `<div class="face back" style="${faceStyle(g)}"><img class="shot" src="${g.img}" alt="" draggable="false"><div class="ctext"><b>${name}</b></div></div></div></div>`;
-    }).join('');
-    layoutFan();
+    }).join('') + '</div>';
   }
-  // touch: a tap on a fan card turns it (hover does it with a mouse)
+  // touch: a tap on a ring card stops the ring and turns the card (hover does it with a mouse); a second tap lets it go
   document.addEventListener('pointerup', e => { const c = e.target.closest && e.target.closest('.fcard'); if (!c || e.pointerType === 'mouse') return;
+    document.querySelectorAll('.fcard.turned').forEach(o => { if (o !== c) o.classList.remove('turned'); });
     c.classList.toggle('turned'); });   // fcard-tap
-  function layoutFan() {                           // cards on an arc around a pivot below the login card, outer cards on top, kept inside the canvas
-    const W = canvas.clientWidth / U, H = canvas.clientHeight / U, k = Math.max(.7, Math.min(1.12, H / 100)), R = 94, P = 84;
-    const amax = Math.max(...FAN.map(f => Math.abs(f[1]))) * Math.PI / 180;
-    const half = (24 * Math.cos(amax * .8) + 25.4 * Math.sin(amax * .8)) / 2 * k;          // rotated outer card's half width (u)
-    const sx = Math.min(1, (W / 2 - 3 - half) / (Math.sin(amax) * R));
-    $('#fan').style.setProperty('--fu', (U * k).toFixed(2) + 'px');
-    document.querySelectorAll('.fcard').forEach(el => {
-      const a = +el.dataset.a, r = a * Math.PI / 180;
-      el.style.setProperty('--x', (Math.sin(r) * R * sx * U).toFixed(1) + 'px');
-      el.style.setProperty('--y', ((P - Math.cos(r) * R) * U * k).toFixed(1) + 'px');
-      el.style.setProperty('--r', (a * .8).toFixed(1)); el.style.zIndex = Math.abs(a);
-    });
-  }
   function doLogin(via) {
     const id = via === 'id' ? $('#lid').value.trim().slice(0, 40) : '';
     $('#lpw').value = ''; $('#lid').value = '';      // mock: the password is never read, kept or logged
@@ -697,7 +684,7 @@
   L().forEach((g, k) => cards[g.id].firstChild.animate([{ transform: `translateY(${7 * U}px)`, opacity: 0 }, { transform: 'none', opacity: 1 }],
     { duration: 700, delay: 80 + Math.max(0, k - pos) * 70, easing: 'cubic-bezier(.2,.8,.2,1)', fill: 'backwards' }));
   requestAnimationFrame(tick);
-  addEventListener('resize', () => { measure(); layoutFan(); dirty = true; if (openId) { setRect(dface, bigRect()); fitFrame(); } });
+  addEventListener('resize', () => { measure(); dirty = true; if (openId) { setRect(dface, bigRect()); fitFrame(); } });
   if (qs.has('login') || !S.loggedIn) showScreen('login');
   else if (!kid()) showKids('login');
 

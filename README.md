@@ -9,7 +9,7 @@
 - `index.html` 시안 비교 5종 → 런처형 `a.html` Character Cards · `b.html` Neon Arcade · `c.html` Glass Playlist · `d.html` Character Room(노랑 단색 바탕)
   / 구조가 다른 안 `e.html` Family(부모 폰 → 아이 모드, 안내 사진 `assets/family/`)
 - `flows.html` 다섯 시안을 로그인 → 아이 선택 → 아이 추가 → 첫 가이드 → 홈 → 학부모 센터 → 게임 순서로 (`tools/flows.py`로 캡처)
-- `alogin.html` A 로그인 배치·모션 시안 6종(1번 = 실제 A 화면 iframe)
+- `alogin.html` A 로그인 배치·모션 시안 6종(1번 = 실제 A 화면 iframe, 3번 3D 회전 캐러셀을 A에 적용)
 - 로고: `brand.html` 확정 로고 · `symbols.html` 심볼 후보 · `logos.html` 모션 로고 후보 · `titles.html` 타이틀 후보
 - 뺀 시안: `_archive/a-v1` · `_archive/a-v2`(게임 로비) · `_archive/b-v1`(Sound Shelf) — `<base>`로 그대로 열림
 
