@@ -15,7 +15,7 @@ PLACES = {'a': [('home', "go('home')"), ('login', "go('login')"), ('onboard', "g
 MEASURE = """() => [...document.querySelectorAll('pf-brand')].filter(h => { const r = h.getBoundingClientRect(); return r.width && r.height && getComputedStyle(h).visibility !== 'hidden'
     && h.closest('[hidden]') === null && h.checkVisibility && h.checkVisibility(); }).map(h => {
   const sym = h.shadowRoot.querySelector('.sym'), r = h.getBoundingClientRect(), s = sym ? sym.getBoundingClientRect() : { top: r.top, width: 0 };   // word-only logos have no symbol
-  const rest = s.top - s.width * .42, peak = s.top - s.width * .64;   // friend's head at rest / at the bounce peak
+  const rest = s.top - s.width * .32, peak = s.top - s.width * .5;   // friend's head at rest / at the bounce peak
   const issues = [];
   let el = h.parentElement;
   while (el && el !== document.documentElement) {

@@ -1,7 +1,7 @@
 /* Phonics Friends — shared brand (symbol + wordmark) for every 시안. User 2026-12-07: name "Phonics Friends",
    wordmark = round type (titles option 5), symbol = app tile the three Classmate friends take turns popping out of; the tile
-   takes a lighter tint of each friend's own colour ("캐릭터와 비슷한게 더 나아"). The friends stand behind the block and take turns jumping
-   up over its top edge (jack-in-the-box); the block shows the friend's initial (B / T / N) in that friend's colour.
+   takes a lighter tint of each friend's own colour ("캐릭터와 비슷한게 더 나아"). The friends take turns jumping up out of the box and
+   dropping back in (one copy, one clip region — no seam on the top edge); the next friend is already up as the last one drops.
    It is a web component with Shadow DOM, so no page CSS (.logo img, .brand i, …) can reach inside it.
      <pf-brand kind="lock|sym|word" size="64" tone="light|dark|pop" word="30"></pf-brand>
      or any element with data-brand / data-size / data-tone / data-word → Brand.render() puts a <pf-brand> inside it.
@@ -22,32 +22,36 @@ window.Brand = (() => {
   * { box-sizing: border-box; margin: 0; padding: 0; }
   .lock { display: inline-flex; align-items: center; gap: calc(var(--s) * .26); }
   .sym { position: relative; display: block; width: var(--s); height: var(--s); flex: none; }
-  /* jack-in-the-box: the friend stands BEHIND the block and jumps up over its top edge (user 2026-12-07: keep the jump-up motion,
-     but the frame must not look odd) — the block front never shows a cut body or an empty hole; it carries the friend's letter */
-  .chs { position: absolute; inset: 0; clip-path: inset(-300% -60% 0 -60%); pointer-events: none; }
-  .ch { position: absolute; display: block; left: 13%; bottom: 50%; width: 74%; height: auto; max-width: none; transform-origin: 50% 100%; transform: translateY(50%);
-    filter: drop-shadow(0 calc(var(--s) * .02) calc(var(--s) * .025) rgba(0, 0, 0, .25)); user-select: none; -webkit-user-drag: none;
-    animation: pop ${T}s cubic-bezier(.3, .7, .4, 1) infinite; animation-delay: calc((var(--i) - 3) * ${T / 3}s); }
+  /* the friends jump up out of the box and drop back into it. ONE copy of each friend under ONE clip region — open above the box's
+     top edge, the box's own shape below it — so there is no seam or doubled shadow on the top edge (user 2026-12-08: the old
+     two-layer mask showed a line across the friend at the top edge) */
   .tile { position: absolute; inset: 0; border-radius: 27%; overflow: hidden; isolation: isolate; transform-origin: 50% 100%;
     box-shadow: inset 0 calc(var(--s) * .045) 0 rgba(255, 255, 255, .5), inset 0 calc(var(--s) * -.06) 0 rgba(0, 0, 0, .12), 0 calc(var(--s) * .05) 0 rgba(0, 0, 0, .16), 0 calc(var(--s) * .09) calc(var(--s) * .12) rgba(20, 30, 60, .24);
-    animation: bump ${T / 3}s ease-out infinite; }
+    animation: land ${T / 3}s cubic-bezier(.3, .7, .4, 1) infinite; }
   .bg { position: absolute; inset: 0; z-index: -1; display: block; background: radial-gradient(120% 95% at 30% 12%, var(--a), var(--b) 58%, var(--d));
     animation: show ${T}s linear infinite; animation-delay: calc((var(--i) - 3) * ${T / 3}s); }
-  .lt { position: absolute; inset: 0; display: grid; place-items: center; padding-top: 12%; font: 400 calc(var(--s) * .5)/1 'Lilita One', 'Fredoka', sans-serif; color: #fff;
-    text-shadow: 0 calc(var(--s) * .035) 0 var(--d); animation: show ${T}s linear infinite; animation-delay: calc((var(--i) - 3) * ${T / 3}s); }
-  @keyframes show { 0%, 33.32% { opacity: 1; } 33.34%, 100% { opacity: 0; } }
-  /* each friend owns a third: jumps up from behind the block, lands with a squash, bobs, hops and ducks back down */
-  @keyframes pop {
-    0% { transform: translateY(50%); }
-    4% { transform: translateY(-24%) scale(.92, 1.1); }
-    7.5% { transform: translateY(3%) scale(1.08, .93); }
-    10% { transform: translateY(-2%) scale(.98, 1.02); }
-    12% { transform: translateY(0); }
-    20% { transform: translateY(-4%); }
-    27% { transform: translateY(0); }
-    30% { transform: translateY(-7%) scale(.97, 1.03); }
-    33.3%, 100% { transform: translateY(50%) scale(1); } }
-  @keyframes bump { 0%, 6%, 18%, 100% { transform: none; } 8.5% { transform: scale(1.05, .93); } 12% { transform: scale(.98, 1.02); } }
+  .l { position: absolute; z-index: 0; display: block; font: 400 calc(var(--s) * .22)/1 'Lilita One', 'Fredoka', sans-serif; color: rgba(255, 255, 255, .4);
+    left: var(--x); top: 100%; animation: drift 6s linear infinite; animation-delay: var(--dl); }
+  .chs { position: absolute; inset: 0; clip-path: polygon(-60% -300%, 160% -300%, 160% 0%, 100% 0%, 100% 73%, 99.48% 78.27%, 97.94% 83.33%, 95.45% 88.00%, 92.09% 92.09%, 88.00% 95.45%, 83.33% 97.94%, 78.27% 99.48%, 73% 100%, 27% 100%, 21.73% 99.48%, 16.67% 97.94%, 12.00% 95.45%, 7.91% 92.09%, 4.55% 88.00%, 2.06% 83.33%, 0.52% 78.27%, 0% 73%, 0% 0%, -60% 0%); pointer-events: none; }
+  .ch { position: absolute; display: block; left: -2%; bottom: -4%; width: 104%; height: auto; max-width: none; transform-origin: 50% 100%; transform: translateY(112%);
+    filter: drop-shadow(0 calc(var(--s) * .025) calc(var(--s) * .03) rgba(0, 0, 0, .28)); user-select: none; -webkit-user-drag: none;
+    animation: rise ${T}s cubic-bezier(.3, .7, .4, 1) infinite; animation-delay: calc((var(--i) - 3) * ${T / 3}s); }
+  @keyframes show { 0%, 33.25% { opacity: 1; } 33.45%, 99.85% { opacity: 0; } 100% { opacity: 1; } }
+  /* each friend: jumps up at 0–11 %, idles, ducks back into the box at 30–35 % while the next friend is already jumping up (drawn
+     on top), so the box is never left empty; the box colour switches at the hand-over */
+  @keyframes rise {
+    0% { transform: translateY(112%); z-index: 3; }
+    4% { transform: translateY(-16%) scale(.93, 1.08); }
+    7% { transform: translateY(3%) scale(1.07, .93); }
+    9.5% { transform: translateY(-2%) scale(.99, 1.01); }
+    11% { transform: translateY(0); }
+    19% { transform: translateY(-4%); }
+    26% { transform: translateY(0); }
+    30% { transform: translateY(-6%) scale(.97, 1.03); z-index: 3; animation-timing-function: cubic-bezier(.55, 0, .8, .45); }
+    31% { z-index: 1; }
+    35%, 100% { transform: translateY(112%) scale(1); z-index: 1; } }
+  @keyframes land { 0%, 10%, 100% { transform: none; } 4% { transform: scale(1.04, .95); } 7% { transform: scale(.98, 1.02); } }
+  @keyframes drift { from { transform: translateY(0) rotate(-8deg); opacity: 0; } 20% { opacity: 1; } 80% { opacity: 1; } to { transform: translateY(calc(var(--s) * -1.3)) rotate(8deg); opacity: 0; } }
   .word { display: block; font-size: var(--w); font-family: var(--pf-font, 'Fredoka', 'Baloo 2', 'Pretendard', system-ui, sans-serif); font-weight: var(--pf-weight, 700);
     line-height: 1; letter-spacing: var(--pf-ls, -.01em); text-transform: var(--pf-tt, none); font-style: var(--pf-fs, normal); white-space: nowrap; color: var(--ink); }   /* type per 시안: --pf-font/-weight/-ls/-tt/-fs */
   .word em { font-style: normal; color: var(--pf-acc, var(--acc)); background: var(--pf-acc-bg, none); -webkit-background-clip: text; background-clip: text; text-shadow: var(--pf-acc-sh, var(--pf-sh, var(--sh))); filter: var(--pf-acc-filter, none); }
@@ -57,12 +61,14 @@ window.Brand = (() => {
     --sh: .045em 0 0 #fff, -.045em 0 0 #fff, 0 .045em 0 #fff, 0 -.045em 0 #fff, .033em .033em 0 #fff, -.033em .033em 0 #fff, .033em -.033em 0 #fff, -.033em -.033em 0 #fff, 0 .12em 0 rgba(27, 42, 74, .25); }
   .word { color: var(--pf-ink, var(--ink)); text-shadow: var(--pf-sh, var(--sh)); }
   @media (prefers-reduced-motion: reduce) {
-    .ch, .tile, .bg, .lt { animation: none !important; }
-    .ch.f0 { transform: none; } .bg:not(.f0), .lt:not(.f0) { opacity: 0; } }`;
-  const LETTER = { bobo: 'B', tata: 'T', nunu: 'N' };   // the block shows the friend's initial — a phonics letter block
+    .ch, .tile, .bg, .l { animation: none !important; }
+    .ch.f0 { transform: none; } .bg:not(.f0) { opacity: 0; } }`;
+  const LETTERS = [['a', '8%', '0s'], ['b', '64%', '-1.5s'], ['m', '34%', '-3s'], ['s', '76%', '-4.5s'], ['t', '18%', '-2.2s']];
   const img = (f, i) => `<img class="ch f${i}" style="--i:${i}" src="${BASE}assets/chars/${f.id}-jump.webp" alt="" draggable="false">`;
-  const symHTML = px => `<span class="sym" part="symbol"><span class="chs">${FR.map(img).join('')}</span><span class="tile">
-      ${FR.map((f, i) => `<i class="bg f${i}" style="--i:${i};--a:${f.a};--b:${f.b};--d:${f.d}"></i><b class="lt f${i}" style="--i:${i};--d:${f.d}">${LETTER[f.id]}</b>`).join('')}</span></span>`;
+  const symHTML = px => `<span class="sym" part="symbol"><span class="tile">
+      ${FR.map((f, i) => `<i class="bg f${i}" style="--i:${i};--a:${f.a};--b:${f.b};--d:${f.d}"></i>`).join('')}
+      ${px >= 56 ? LETTERS.map(([l, x, dl]) => `<i class="l" style="--x:${x};--dl:${dl}">${l}</i>`).join('') : ''}</span>
+      <span class="chs">${FR.map(img).join('')}</span></span>`;
   const wordHTML = () => `<span class="word">Phonics <em>Friends</em></span>`;
 
   class PFBrand extends HTMLElement {
