@@ -212,7 +212,7 @@
   let authView = null, authT = 0, pickT = 0, newKidId = null;
   function syncFloorCards() {
     const ring = $('#lring'); if (!ring) return;
-    const u = Math.min(innerHeight / 100, innerWidth / 177.78), speed = 10 * u / 1.3;            // px per second along the floor
+    const u = Math.min(innerHeight / 100, innerWidth / 177.78), speed = 10 * u / .65;            // px per second along the floor (= .floor .plane floorrun: 10u per .65 s)
     const plane = ring.parentElement.offsetHeight || innerHeight * .4 * 4.2;   // the plane is 420 % of the 40 %-high floor box (0 while the login is hidden)
     const dur = (plane + 14 * u) / speed, cards = ring.children;
     ring.style.setProperty('--ph', plane + 'px');
