@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>loading</title>
+<style>
+  :root { --bg: #0d0f1a; --dot: rgba(255, 255, 255, .7); }
+  html, body { margin: 0; height: 100%; background: var(--bg); }
+  body { display: grid; place-items: center; }
+  i { width: 12px; height: 12px; margin: 0 5px; border-radius: 50%; background: var(--dot); display: inline-block; animation: b 1s ease-in-out infinite; }
+  i:nth-child(2) { animation-delay: .15s; } i:nth-child(3) { animation-delay: .3s; }
+  @keyframes b { 50% { transform: translateY(-10px); opacity: .4; } }
+</style>
+</head>
+<body>
+<div><i></i><i></i><i></i></div>
+<script>
+  /* Sentinel page for js/fullplay.js: the player opens this first, then steps into the game. When the game's own exit
+     button calls history.back(), the frame lands here again and tells the app to close the player. */
+  addEventListener('pageshow', () => { try { parent.postMessage({ fullplay: 'blank' }, location.origin); } catch (e) { } });
+</script>
+</body>
+</html>

@@ -1,0 +1,280 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Phonics Friends 로고</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+  @font-face { font-family: 'Lilita One'; src: url('assets/fonts/LilitaOne.woff2') format('woff2'); }
+  @font-face { font-family: 'Baloo 2'; src: url('assets/fonts/Baloo2.woff2') format('woff2'); font-weight: 400 800; }
+  :root {
+    --page: #f4f2ee; --card: #ffffff; --ink: #20263a; --soft: #6b7186; --line: #e4e1da; --chip: #f0eee9;
+    --navy: #1b2a4a; --blue: #3b7bf6; --sky: #29a9f5; --orange: #ff8a3d; --yellow: #ffc531; --pink: #ff5f9c; --green: #45b062; --purple: #8b5cf0;
+    --gold1: #ffe27a; --gold2: #ffb326; --gold3: #d98a00; --white: #ffffff; --dark: #14152a;
+    --shadow: 0 1px 0 var(--line), 0 10px 30px rgba(30, 30, 50, .07);
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--page); color: var(--ink); font-family: 'Pretendard', system-ui, sans-serif; }
+  .wrap { max-width: 1320px; margin: 0 auto; padding: 40px 24px 64px; }
+  header h1 { margin: 0; font: 800 34px/1.15 'Baloo 2', 'Pretendard', sans-serif; }
+  header p { margin: 8px 0 0; color: var(--soft); font-size: 15px; line-height: 1.6; max-width: 920px; }
+  header a { color: var(--ink); font-weight: 700; }
+  .opts { display: grid; gap: 22px; margin-top: 26px; }
+  .opt { background: var(--card); border-radius: 22px; box-shadow: var(--shadow); padding: 20px 22px 22px; }
+  .ohead { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; margin-bottom: 14px; }
+  .ohead .no { width: 30px; height: 30px; border-radius: 50%; display: inline-grid; place-items: center; background: var(--ink); color: #fff; font-weight: 800; font-size: 15px; align-self: center; }
+  .ohead h2 { margin: 0; font-size: 21px; }
+  .ohead span { color: var(--soft); font-size: 14px; }
+  .row { display: grid; grid-template-columns: 1.3fr 1.3fr .8fr; gap: 12px; }
+  .tile { position: relative; border-radius: 16px; min-height: 240px; display: grid; place-items: center; padding: 22px 16px 16px; overflow: hidden; }
+  .tile.light { background: #fff; box-shadow: inset 0 0 0 1px var(--line); }
+  .tile.dark { background: var(--dark); }
+  .tile.small { background: var(--chip); gap: 14px; align-content: center; }
+  .lbl { position: absolute; left: 12px; top: 10px; font-size: 11.5px; font-weight: 700; color: var(--soft); }
+  .dark .lbl { color: #9aa0bd; }
+  .bar { display: flex; align-items: center; gap: 10px; height: 56px; padding: 0 14px; border-radius: 14px; width: 100%; }
+  .bar.l { background: #fff; box-shadow: inset 0 0 0 1px var(--line); }
+  .bar.d { background: var(--dark); }
+  .icons { display: flex; gap: 14px; align-items: center; justify-content: center; }
+  .ico { width: 76px; height: 76px; border-radius: 22px; display: grid; place-items: center; background: #fff; box-shadow: inset 0 0 0 1px var(--line); }
+  .ico.d { background: var(--dark); box-shadow: none; }
+  svg { display: block; overflow: visible; }
+  .light, .bar.l, .ico:not(.d) { --t-ink: var(--navy); --t-deep: var(--navy); --t-accent: var(--orange); --t-soft: #5b6478; }
+  .dark, .bar.d, .ico.d { --t-ink: #ffffff; --t-deep: #000000; --t-accent: #ffa766; --t-soft: #a9aecb; }
+  .lockup { display: flex; align-items: center; gap: 14px; }
+  .lockup.col { flex-direction: column; gap: 6px; }
+
+  /* shared: bouncy game letters (built by JS: one <g class="lt"> per glyph) */
+  .word .lt { transform-box: fill-box; transform-origin: 50% 100%; }
+  .wave .lt { animation: ltWave 2.6s cubic-bezier(.3, .7, .4, 1) infinite; animation-delay: calc(var(--i) * .09s); }
+  @keyframes ltWave { 0%, 46%, 100% { transform: translateY(0) rotate(0); } 12% { transform: translateY(-16%) rotate(-5deg); } 24% { transform: translateY(0) scale(1.06, .92); } 32% { transform: none; } }
+  .tap .lt { animation: ltTap 2.4s ease-in-out infinite; animation-delay: calc(var(--k) * .8s + var(--i) * .03s); }
+  @keyframes ltTap { 0%, 14%, 100% { transform: none; } 5% { transform: translateY(-10%) scale(1.04); } }
+  /* ribbon sheen */
+  .sheen { animation: sheen 3.6s ease-in-out infinite; }
+  @keyframes sheen { 0%, 55% { transform: translateX(-180px) skewX(-20deg); } 100% { transform: translateX(320px) skewX(-20deg); } }
+  .shine { animation: shine 3.4s ease-in-out infinite; }
+  @keyframes shine { 0%, 50% { transform: translateX(calc(var(--w) * -.4)); } 100% { transform: translateX(calc(var(--w) * 1.05)); } }
+
+  /* 1 — play-button pal */
+  .pp { transform-box: fill-box; transform-origin: 50% 100%; animation: ppHop 1.8s cubic-bezier(.3, .6, .4, 1) infinite; }
+  @keyframes ppHop { 0%, 100% { transform: translateY(0) scale(1.08, .92); } 12% { transform: translateY(0) scale(.92, 1.08); } 40% { transform: translateY(-24%) rotate(-6deg); }
+    62% { transform: translateY(0) scale(1.12, .86); } 72% { transform: translateY(0) scale(.97, 1.03); } 82% { transform: none; } }
+  .ppshadow { transform-box: fill-box; transform-origin: center; animation: ppShadow 1.8s cubic-bezier(.3, .6, .4, 1) infinite; }
+  @keyframes ppShadow { 0%, 12%, 62%, 100% { transform: scaleX(1); opacity: .25; } 40% { transform: scaleX(.6); opacity: .12; } }
+  .blink { transform-box: fill-box; transform-origin: center; animation: blink 3.2s infinite; }
+  @keyframes blink { 0%, 44%, 50%, 100% { transform: scaleY(1); } 47% { transform: scaleY(.1); } }
+  .pop { transform-box: fill-box; transform-origin: center; animation: pop 1.8s ease-out infinite; opacity: 0; }
+  @keyframes pop { 0%, 58% { opacity: 0; transform: translate(0, 0) scale(.2) rotate(0); } 64% { opacity: 1; } 90%, 100% { opacity: 0; transform: translate(var(--dx), var(--dy)) scale(1) rotate(120deg); } }
+
+  /* 2 — gamepad */
+  .pad { transform-box: fill-box; transform-origin: 50% 60%; animation: padWiggle 2.4s ease-in-out infinite; }
+  @keyframes padWiggle { 0%, 100% { transform: rotate(-3deg); } 50% { transform: rotate(3deg); } }
+  .btn { transform-box: fill-box; transform-origin: center; animation: press 2.4s ease-in-out infinite; animation-delay: calc(var(--k) * .8s); }
+  @keyframes press { 0%, 14%, 100% { transform: scale(1); filter: none; } 5% { transform: scale(.78); filter: brightness(1.25) drop-shadow(0 0 4px #fff); } }
+  .dpad i, .dp { animation: dp 1.6s steps(1) infinite; opacity: .55; }
+  @keyframes dp { 0%, 24% { opacity: 1; } 25%, 100% { opacity: .55; } }
+
+  /* 3 — letter blocks */
+  .blocks { display: flex; gap: 6px; }
+  .bk { position: relative; width: 52px; height: 56px; border-radius: 13px; display: grid; place-items: center; font: 400 38px/1 'Lilita One', sans-serif; color: #fff;
+    background: var(--c); box-shadow: inset 0 3px 0 rgba(255,255,255,.38), inset 0 -6px 0 rgba(0,0,0,.18), 0 4px 0 rgba(0,0,0,.14); text-shadow: 0 2px 0 rgba(0,0,0,.25);
+    animation: bkJump 2.8s cubic-bezier(.3, .7, .4, 1) infinite; animation-delay: calc(var(--i) * .14s); }
+  .bk::after { content: ''; position: absolute; left: 50%; top: -6px; width: 22px; height: 22px; margin-left: -11px; border-radius: 50%; opacity: 0;
+    background: radial-gradient(circle at 38% 32%, #fff6c2 0 18%, var(--gold1) 20% 55%, var(--gold2) 58%); box-shadow: inset 0 0 0 2px var(--gold3);
+    animation: coin 2.8s ease-out infinite; animation-delay: calc(var(--i) * .14s); }
+  @keyframes bkJump { 0%, 40%, 100% { transform: translateY(0) rotate(var(--r)); } 10% { transform: translateY(-14px) rotate(calc(var(--r) * -1)); } 20% { transform: translateY(0) scale(1.06, .92) rotate(var(--r)); } 28% { transform: rotate(var(--r)); } }
+  @keyframes coin { 0%, 6% { opacity: 0; transform: translateY(0) scaleX(1); } 10% { opacity: 1; } 22% { opacity: 1; transform: translateY(-34px) scaleX(.2); } 30%, 100% { opacity: 0; transform: translateY(-40px) scaleX(1); } }
+  .fr { font: 800 40px/1 'Baloo 2', sans-serif; color: var(--t-ink); letter-spacing: .02em; display: flex; align-items: center; gap: 8px; }
+  .fr .eq { display: inline-flex; gap: 3px; align-items: flex-end; height: 24px; }
+  .fr .eq i { width: 5px; border-radius: 3px; background: var(--c); animation: eq 1s ease-in-out infinite; animation-delay: calc(var(--j) * -.3s); }
+  @keyframes eq { 0%, 100% { height: 30%; } 50% { height: 100%; } }
+  .sm .bk { width: 25px; height: 27px; border-radius: 7px; font-size: 18px; box-shadow: inset 0 2px 0 rgba(255,255,255,.38), inset 0 -3px 0 rgba(0,0,0,.18); }
+  .sm .bk::after { width: 12px; height: 12px; margin-left: -6px; }
+  .sm .blocks { gap: 3px; }
+  @keyframes bkJumpS { 0%, 40%, 100% { transform: translateY(0); } 10% { transform: translateY(-6px); } }
+  .sm .bk { animation-name: bkJumpS; }
+
+  /* 4 — star coin */
+  .coin { transform-box: fill-box; transform-origin: center; animation: spin 2.6s ease-in-out infinite; }
+  @keyframes spin { 0%, 30% { transform: scaleX(1); } 45% { transform: scaleX(.06); } 60% { transform: scaleX(-1); } 75% { transform: scaleX(.06); } 90%, 100% { transform: scaleX(1); } }
+  .spark { transform-box: fill-box; transform-origin: center; animation: twinkle 1.6s ease-in-out infinite; animation-delay: var(--d); }
+  @keyframes twinkle { 0%, 100% { transform: scale(.2) rotate(0); opacity: 0; } 50% { transform: scale(1) rotate(45deg); opacity: 1; } }
+  .float { animation: floaty 2.6s ease-in-out infinite; }
+  @keyframes floaty { 50% { transform: translateY(-5px); } }
+
+  /* 5 — peekaboo friends */
+  .peek { position: relative; padding: 54px 4px 10px; overflow: hidden; }
+  .peek .wm { position: relative; z-index: 2; font: 700 56px/1 'Fredoka', sans-serif; color: var(--t-ink); white-space: nowrap; letter-spacing: -.01em;
+    -webkit-text-stroke: 0; text-shadow: 0 4px 0 var(--t-shadow, rgba(27,42,74,.12)); }
+  .peek .wm em { font-style: normal; color: var(--t-accent); }
+  .peek .f { position: absolute; z-index: 1; height: 64px; top: 54px; transform: translateY(90px); animation: peekUp 3.6s cubic-bezier(.3, 1.5, .5, 1) infinite; animation-delay: var(--d); }
+  @keyframes peekUp { 0%, 30%, 100% { transform: translateY(90px); } 8%, 22% { transform: translateY(-46px) rotate(var(--r)); } }
+  .sm.peek { padding-top: 0; } .sm.peek .wm { font-size: 22px; text-shadow: none; } .sm.peek .f { display: none; }
+  .heads .hd { transform-box: fill-box; transform-origin: 50% 100%; animation: hdHop 2.4s cubic-bezier(.3, .7, .4, 1) infinite; animation-delay: calc(var(--k) * .8s); }
+  @keyframes hdHop { 0%, 30%, 100% { transform: none; } 10% { transform: translateY(-22%) ; } 20% { transform: scale(1.08, .9); } }
+
+  .note { margin-top: 22px; color: var(--soft); font-size: 13.5px; line-height: 1.7; }
+  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; } }
+  @media (max-width: 980px) { .row { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>모션 로고 시안 · Phonics Friends</h1>
+    <p>게임처럼 움직이는 심볼과 글자. 각 시안을 밝은 바탕 · 어두운 바탕 · 작게(상단바 / 앱 아이콘)로 놓았습니다. 정지 버전 후보는 <a href="titles.html">타이틀 시안</a>에 있습니다.</p>
+  </header>
+  <div class="opts" id="opts"></div>
+  <p class="note">전부 SVG + CSS 애니메이션이라 그대로 앱 화면에 넣을 수 있고, 움직임 줄이기 설정(reduced motion)에서는 멈춥니다. 글꼴 Lilita One · Baloo 2(프로젝트 포함) · Fredoka(Google Fonts). 캐릭터 = Classmate Friends.</p>
+</div>
+
+<script>
+  const C7 = ['var(--blue)', 'var(--orange)', 'var(--yellow)', 'var(--pink)', 'var(--green)', 'var(--purple)', 'var(--sky)'];
+  /* game-letter word: one <g class="lt"> per glyph (3D shadow · white outline · colour fill), laid out after fonts load */
+  const word = (text, size, opts = {}) => `<svg class="word ${opts.cls || ''}" data-word="${text}" data-size="${size}" data-colors="${(opts.colors || C7).join('|')}" data-k="${opts.k || ''}" height="${Math.round(size * 1.5)}"></svg>`;
+  function layoutWords() {
+    const NS = 'http://www.w3.org/2000/svg';
+    document.querySelectorAll('svg.word').forEach(svg => {
+      if (svg.dataset.done) return;
+      const text = svg.dataset.word, size = +svg.dataset.size, cols = svg.dataset.colors.split('|'), ks = svg.dataset.k ? svg.dataset.k.split(',') : null;
+      const sw = size * .2, deep = size * .075, gap = size * .02;
+      const probe = document.createElementNS(NS, 'text'); probe.setAttribute('font-family', 'Lilita One'); probe.setAttribute('font-size', size); svg.appendChild(probe);
+      let x = sw, i = 0; const deepL = [], whiteL = [], fillL = [], hiL = [];
+      for (const ch of text) {
+        probe.textContent = ch; const w = ch === ' ' ? size * .28 : probe.getComputedTextLength();
+        if (ch !== ' ') {
+          const cx = x + w / 2, y = size + sw * .6, c = cols[i % cols.length], vars = `--i:${i};--k:${ks ? ks[i] : 0}`;
+          const t = (style, extra = '') => `<g class="lt" style="${vars}"><text x="${cx}" y="${y}" text-anchor="middle" font-family="Lilita One" font-size="${size}" style="${style}" ${extra}>${ch}</text></g>`;
+          deepL.push(t(`fill:var(--t-deep);stroke:var(--t-deep);stroke-width:${sw + 4}px;stroke-linejoin:round`));
+          whiteL.push(t(`fill:#fff;stroke:#fff;stroke-width:${sw}px;stroke-linejoin:round`));
+          fillL.push(t(`fill:${c}`));
+          hiL.push(t('fill:#fff;opacity:.3', 'clip-path="inset(0 0 52% 0)"'));
+          i++;
+        }
+        x += w + gap;
+      }
+      let html = `<g transform="translate(0 ${deep})">${deepL.join('')}</g><g>${whiteL.join('')}</g><g class="fills">${fillL.join('')}</g><g>${hiL.join('')}</g>`;
+      probe.remove();
+      const W = x + sw, H = size * 1.5;
+      if (svg.classList.contains('shinewrap')) {
+        const id = 'sh' + Math.random().toString(36).slice(2, 7);
+        html += `<defs><linearGradient id="${id}g" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".75"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+          <clipPath id="${id}">${[...fillL.join('').matchAll(/<text x="([\d.]+)" y="([\d.]+)"[^>]*>(.)<\/text>/g)].map(m => `<text x="${m[1]}" y="${m[2]}" text-anchor="middle" font-family="Lilita One" font-size="${size}">${m[3]}</text>`).join('')}</clipPath></defs>
+          <g clip-path="url(#${id})"><rect class="shine" x="0" y="0" width="${W * .35}" height="${H}" fill="url(#${id}g)" style="--w:${W}px"/></g>`;
+      }
+      svg.setAttribute('viewBox', `0 0 ${W} ${H}`); svg.setAttribute('width', Math.round(W * (+svg.getAttribute('height') / H)));
+      svg.innerHTML = html; svg.dataset.done = 1;
+    });
+  }
+  const ribbon = (w, label, size) => `<svg viewBox="0 0 ${w + 40} ${size * 1.6 + 8}" width="${(w + 40)}" height="${size * 1.6 + 8}">
+      <defs><clipPath id="rb${w}"><path d="M20 4 h${w} l-14 ${size * .8} l14 ${size * .8} h-${w} l14 -${size * .8}z"/></clipPath></defs>
+      <path d="M20 4 h${w} l-14 ${size * .8} l14 ${size * .8} h-${w} l14 -${size * .8}z" style="fill:var(--t-deep)" transform="translate(0 5)"/>
+      <path d="M20 4 h${w} l-14 ${size * .8} l14 ${size * .8} h-${w} l14 -${size * .8}z" fill="var(--navy)" stroke="#fff" stroke-width="4" stroke-linejoin="round"/>
+      <g clip-path="url(#rb${w})"><rect class="sheen" x="0" y="0" width="${size * 1.4}" height="${size * 2}" fill="#fff" opacity=".28"/></g>
+      <text x="${(w + 40) / 2}" y="${size * 1.18 + 4}" text-anchor="middle" font-family="Lilita One" font-size="${size}" letter-spacing="${size * .16}" fill="#fff">${label}</text></svg>`;
+
+  /* 1 — play-button pal */
+  const STAR = 'M0 -6 L1.8 -1.8 L6 0 L1.8 1.8 L0 6 L-1.8 1.8 L-6 0 L-1.8 -1.8Z';
+  function playPal(s) {
+    return `<svg viewBox="0 0 120 120" width="${s}" height="${s}">
+      <ellipse class="ppshadow" cx="60" cy="108" rx="30" ry="6" fill="#000"/>
+      <g class="pp">
+        <path d="M40 30 L94 62 L40 94 Z" fill="var(--t-deep)" stroke="var(--t-deep)" stroke-width="30" stroke-linejoin="round" transform="translate(0 6)"/>
+        <path d="M40 30 L94 62 L40 94 Z" fill="#fff" stroke="#fff" stroke-width="30" stroke-linejoin="round"/>
+        <path d="M40 30 L94 62 L40 94 Z" fill="url(#ppg)" stroke="url(#ppg)" stroke-width="20" stroke-linejoin="round"/>
+        <path d="M34 40 Q40 32 50 36" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".6"/>
+        <g class="blink"><ellipse cx="50" cy="58" rx="6" ry="8" fill="#fff"/><ellipse cx="68" cy="58" rx="6" ry="8" fill="#fff"/><circle cx="51.5" cy="59.5" r="3.6" fill="var(--navy)"/><circle cx="69.5" cy="59.5" r="3.6" fill="var(--navy)"/></g>
+        <path d="M52 72 Q59 79 66 72" fill="none" stroke="var(--navy)" stroke-width="4" stroke-linecap="round"/>
+      </g>
+      <g transform="translate(40 96)"><path class="pop" style="--dx:-26px;--dy:-30px" d="${STAR}" fill="var(--yellow)"/></g>
+      <g transform="translate(84 96)"><path class="pop" style="--dx:30px;--dy:-26px;animation-delay:.05s" d="${STAR}" fill="var(--sky)"/></g>
+      <g transform="translate(62 98)"><path class="pop" style="--dx:4px;--dy:-44px;animation-delay:.1s" d="${STAR}" fill="var(--pink)"/></g>
+      <defs><linearGradient id="ppg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffb347"/><stop offset="1" stop-color="#ff6a3d"/></linearGradient></defs></svg>`;
+  }
+  const opt1 = sm => sm ? `<div class="lockup">${playPal(40)}${word('Phonics', 22, { cls: 'wave' })}</div>`
+    : `<div class="lockup">${playPal(118)}<div class="lockup col">${word('Phonics', 66, { cls: 'wave' })}${ribbon(190, 'FRIENDS', 24)}</div></div>`;
+
+  /* 2 — gamepad with the three friends as buttons */
+  const face = (cx, cy, r, c) => `<g class="btn" style="--k:${'ABC'.indexOf(c[0])}"><circle cx="${cx}" cy="${cy + 2}" r="${r}" fill="rgba(0,0,0,.25)"/><circle cx="${cx}" cy="${cy}" r="${r}" fill="${c.slice(1)}" stroke="#fff" stroke-width="2.4"/>
+    <circle cx="${cx - r * .32}" cy="${cy - r * .1}" r="${r * .14}" fill="var(--navy)"/><circle cx="${cx + r * .32}" cy="${cy - r * .1}" r="${r * .14}" fill="var(--navy)"/>
+    <path d="M${cx - r * .3} ${cy + r * .28} q${r * .3} ${r * .26} ${r * .6} 0" fill="none" stroke="var(--navy)" stroke-width="2" stroke-linecap="round"/></g>`;
+  function gamepad(s) {
+    const body = 'M34 26 h72 a28 28 0 0 1 28 28 v4 a26 26 0 0 1 -47 15 l-5 -7 h-24 l-5 7 a26 26 0 0 1 -47 -15 v-4 a28 28 0 0 1 28 -28z';
+    return `<svg viewBox="0 0 140 100" width="${s * 1.4}" height="${s}"><g class="pad">
+      <path d="${body}" fill="var(--t-deep)" transform="translate(0 6)"/>
+      <path d="${body}" fill="url(#gpg)" stroke="#fff" stroke-width="5" stroke-linejoin="round"/>
+      <path d="M34 30 h72 a22 22 0 0 1 20 13" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".35"/>
+      <g transform="translate(36 52)"><path d="M-5 -16 h10 v11 h11 v10 h-11 v11 h-10 v-11 h-11 v-10 h11z" fill="#fff"/>
+        <path class="dp" d="M0 -13 l3.5 5 h-7z" fill="var(--blue)"/><path class="dp" style="animation-delay:-.4s" d="M13 0 l-5 3.5 v-7z" fill="var(--blue)"/><path class="dp" style="animation-delay:-.8s" d="M0 13 l-3.5 -5 h7z" fill="var(--blue)"/><path class="dp" style="animation-delay:-1.2s" d="M-13 0 l5 -3.5 v7z" fill="var(--blue)"/></g>
+      ${face(102, 40, 9, 'A' + 'var(--orange)')}${face(117, 54, 9, 'B' + 'var(--yellow)')}${face(102, 68, 9, 'C' + 'var(--sky)')}
+      <rect x="60" y="40" width="8" height="4" rx="2" fill="#fff" opacity=".7"/><rect x="72" y="40" width="8" height="4" rx="2" fill="#fff" opacity=".7"/></g>
+      <defs><linearGradient id="gpg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8f6bff"/><stop offset="1" stop-color="#5a3fe0"/></linearGradient></defs></svg>`;
+  }
+  const KS = '0,0,0,1,1,2,2';
+  const opt2 = sm => sm ? `<div class="lockup">${gamepad(30)}${word('Phonics', 22, { cls: 'tap', k: KS })}</div>`
+    : `<div class="lockup">${gamepad(86)}<div class="lockup col" style="align-items:flex-start;gap:2px">${word('Phonics', 62, { cls: 'tap', k: KS })}${word('Friends', 40, { cls: 'tap', k: '0,0,1,1,2,2,2', colors: ['var(--orange)'] })}</div></div>`;
+
+  /* 3 — jumping letter blocks with coins */
+  const blocks = sm => {
+    const r = ['-5deg', '4deg', '-3deg', '5deg', '-4deg', '3deg', '-5deg'];
+    return `<div class="lockup col ${sm ? 'sm' : ''}"><div class="blocks">${[...'PHONICS'].map((ch, i) => `<span class="bk" style="--c:${C7[i]};--r:${r[i]};--i:${i}">${ch}</span>`).join('')}</div>
+      ${sm ? '' : `<div class="fr"><span class="eq">${[0, 1, 2].map(j => `<i style="--c:${C7[j + 1]};--j:${j}"></i>`).join('')}</span>friends</div>`}</div>`;
+  };
+  const blockIcon = () => `<span class="lockup sm"><span class="blocks"><span class="bk" style="--c:var(--blue);--r:0deg;--i:0;width:46px;height:50px;font-size:34px;border-radius:12px">P</span></span></span>`;
+
+  /* 4 — spinning star coin */
+  function starCoin(s) {
+    return `<svg viewBox="0 0 120 120" width="${s}" height="${s}"><g class="float">
+      <g class="coin"><circle cx="60" cy="64" r="44" fill="var(--gold3)"/><circle cx="60" cy="58" r="44" fill="url(#cg)" stroke="#fff" stroke-width="5"/>
+        <circle cx="60" cy="58" r="33" fill="none" stroke="var(--gold3)" stroke-width="3" opacity=".6"/>
+        <path d="M60 32 l8 17 l18 2 l-13 12 l4 18 l-17 -9 l-17 9 l4 -18 l-13 -12 l18 -2z" fill="#fff" stroke="var(--gold3)" stroke-width="3" stroke-linejoin="round"/>
+        <path d="M30 40 a36 36 0 0 1 22 -16" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".7"/></g></g>
+      <g transform="translate(16 26) scale(1.2)"><path class="spark" style="--d:0s" d="${STAR}" fill="var(--yellow)"/></g>
+      <g transform="translate(104 30)"><path class="spark" style="--d:-.6s" d="${STAR}" fill="var(--sky)"/></g>
+      <g transform="translate(100 98) scale(.9)"><path class="spark" style="--d:-1.1s" d="${STAR}" fill="var(--pink)"/></g>
+      <defs><radialGradient id="cg" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#fff3b0"/><stop offset=".5" stop-color="var(--gold1)"/><stop offset="1" stop-color="var(--gold2)"/></radialGradient></defs></svg>`;
+  }
+  const opt4 = sm => sm ? `<div class="lockup">${starCoin(40)}${word('Phonics', 22)}</div>`
+    : `<div class="lockup">${starCoin(112)}<div class="lockup col" style="position:relative">${word('Phonics', 66, { cls: 'shinewrap' })}${ribbon(190, 'FRIENDS', 24)}</div></div>`;
+
+  /* 5 — peekaboo friends */
+  const peek = sm => `<div class="peek ${sm ? 'sm' : ''}">
+      <img class="f" src="assets/chars/bobo-face.webp" alt="" style="left:6px;--d:0s;--r:-8deg">
+      <img class="f" src="assets/chars/tata-face.webp" alt="" style="left:170px;--d:1.2s;--r:6deg">
+      <img class="f" src="assets/chars/nunu-face.webp" alt="" style="left:322px;--d:2.4s;--r:-6deg">
+      <div class="wm">Phonics <em>Friends</em></div></div>`;
+  const heads = s => `<svg class="heads" viewBox="0 0 96 96" width="${s}" height="${s}"><defs><linearGradient id="hg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5a9bff"/><stop offset="1" stop-color="#2b5ce6"/></linearGradient></defs>
+      <rect width="96" height="96" rx="26" fill="url(#hg)"/>
+      ${[[30, 62, 16, 'var(--orange)', 1], [66, 62, 16, 'var(--yellow)', 2], [48, 46, 19, '#fff', 0]].map(([cx, cy, r, c, k]) => `<g class="hd" style="--k:${k}"><circle cx="${cx}" cy="${cy}" r="${r}" fill="${c}" stroke="#fff" stroke-width="3"/>
+        <g class="blink"><circle cx="${cx - r * .32}" cy="${cy - r * .05}" r="${r * .14}" fill="var(--navy)"/><circle cx="${cx + r * .32}" cy="${cy - r * .05}" r="${r * .14}" fill="var(--navy)"/></g>
+        <path d="M${cx - r * .3} ${cy + r * .32} q${r * .3} ${r * .26} ${r * .6} 0" fill="none" stroke="var(--navy)" stroke-width="2.6" stroke-linecap="round"/></g>`).join('')}</svg>`;
+
+  const OPTS = [
+    { name: '재생 버튼 캐릭터', desc: '눈 달린 재생 버튼이 통통 뛰고 착지할 때 별이 튐 · 글자가 파도처럼 하나씩 점프 · FRIENDS 리본에 빛', big: () => opt1(false), small: () => opt1(true), icon: () => playPal(64) },
+    { name: '게임패드', desc: '세 친구 얼굴이 A·B·C 버튼 — 차례로 눌리고, 눌릴 때마다 글자가 반응 · 십자키 깜빡임', big: () => opt2(false), small: () => opt2(true), icon: () => gamepad(46) },
+    { name: '글자 블록 점프', desc: 'PHONICS 블록이 차례로 점프하며 코인이 튀어나옴 · friends 옆 소리 막대가 출렁', big: () => blocks(false), small: () => blocks(true), icon: blockIcon },
+    { name: '별 코인', desc: '금색 별 코인이 빙글 돌고 반짝임 — 게임 보상 느낌 · 글자 위로 빛이 지나감', big: () => opt4(false), small: () => opt4(true), icon: () => starCoin(64) },
+    { name: '캐릭터 빼꼼', desc: '보보·타타·누누가 글자 뒤에서 번갈아 튀어나옴 · 아이콘 속 세 친구가 차례로 뛰고 깜빡임', big: () => peek(false), small: () => peek(true), icon: () => heads(64) },
+  ];
+  document.getElementById('opts').innerHTML = OPTS.map((o, i) => `
+    <section class="opt">
+      <div class="ohead"><span class="no">${i + 1}</span><h2>${o.name}</h2><span>${o.desc}</span></div>
+      <div class="row">
+        <div class="tile light"><small class="lbl">밝은 바탕</small>${o.big()}</div>
+        <div class="tile dark"><small class="lbl">어두운 바탕</small>${o.big()}</div>
+        <div class="tile small"><small class="lbl">작게 · 상단바 / 앱 아이콘</small>
+          <div class="bar l">${o.small()}</div><div class="bar d">${o.small()}</div>
+          <div class="icons"><span class="ico">${o.icon()}</span><span class="ico d">${o.icon()}</span></div>
+        </div>
+      </div>
+    </section>`).join('');
+  document.fonts.ready.then(() => { layoutWords(); });
+  setTimeout(layoutWords, 1500);
+</script>
+</body>
+</html>

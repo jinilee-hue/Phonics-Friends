@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Phonics Friends 타이틀</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Jua&family=Sniglet:wght@800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+  @font-face { font-family: 'Lilita One'; src: url('assets/fonts/LilitaOne.woff2') format('woff2'); }
+  @font-face { font-family: 'Baloo 2'; src: url('assets/fonts/Baloo2.woff2') format('woff2'); font-weight: 400 800; }
+  :root {
+    --page: #f4f2ee; --card: #ffffff; --ink: #20263a; --soft: #6b7186; --line: #e4e1da; --chip: #f0eee9;
+    --navy: #1b2a4a; --blue: #3b7bf6; --sky: #29a9f5; --orange: #ff8a3d; --yellow: #ffc531; --pink: #ff5f9c; --green: #45b062; --purple: #8b5cf0;
+    --dark: #14152a; --brand: #3f8ff0;
+    --shadow: 0 1px 0 var(--line), 0 10px 30px rgba(30, 30, 50, .07);
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--page); color: var(--ink); font-family: 'Pretendard', system-ui, sans-serif; }
+  .wrap { max-width: 1320px; margin: 0 auto; padding: 40px 24px 64px; }
+  header h1 { margin: 0; font: 800 34px/1.15 'Baloo 2', 'Pretendard', sans-serif; }
+  header p { margin: 8px 0 0; color: var(--soft); font-size: 15px; line-height: 1.6; max-width: 900px; }
+  .opts { display: grid; gap: 22px; margin-top: 26px; }
+  .opt { background: var(--card); border-radius: 22px; box-shadow: var(--shadow); padding: 20px 22px 22px; }
+  .ohead { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; margin-bottom: 14px; }
+  .ohead .no { width: 30px; height: 30px; border-radius: 50%; display: inline-grid; place-items: center; background: var(--ink); color: #fff; font-weight: 800; font-size: 15px; align-self: center; }
+  .ohead h2 { margin: 0; font-size: 21px; }
+  .ohead span { color: var(--soft); font-size: 14px; }
+  .row { display: grid; grid-template-columns: 1.25fr 1.25fr .9fr; gap: 12px; }
+  .tile { position: relative; border-radius: 16px; min-height: 210px; display: grid; place-items: center; padding: 18px; overflow: hidden; }
+  .tile.light { background: #ffffff; box-shadow: inset 0 0 0 1px var(--line); }
+  .tile.dark { background: var(--dark); }
+  .tile.small { background: var(--chip); align-content: center; gap: 14px; }
+  .tile small.lbl { position: absolute; left: 12px; top: 10px; font-size: 11.5px; font-weight: 700; color: var(--soft); letter-spacing: .02em; }
+  .tile.dark small.lbl { color: #9aa0bd; }
+  .bars { display: grid; gap: 12px; justify-items: start; width: 100%; }
+  .bar { display: flex; align-items: center; gap: 10px; height: 54px; padding: 0 14px; border-radius: 14px; width: 100%; }
+  .bar.l { background: #fff; box-shadow: inset 0 0 0 1px var(--line); }
+  .bar.d { background: var(--dark); }
+  .bar .dots { margin-left: auto; display: flex; gap: 6px; } .bar .dots i { width: 26px; height: 26px; border-radius: 50%; background: var(--chip); }
+  .bar.d .dots i { background: #2a2c47; }
+  svg { display: block; overflow: visible; }
+  /* themes: logos read these */
+  .light, .bar.l { --t-ink: var(--navy); --t-stroke: #ffffff; --t-deep: var(--navy); --t-soft: #5b6478; --t-accent: var(--orange); }
+  .dark, .bar.d { --t-ink: #ffffff; --t-stroke: #ffffff; --t-deep: #000000; --t-soft: #a9aecb; --t-accent: #ffa766; }
+
+  /* ── option 1: game-title logo ── */
+  .g1 { width: min(100%, 420px); }
+  /* ── option 2: app icon + wordmark ── */
+  .l2 { display: flex; align-items: center; gap: 16px; }
+  .l2 .wm { display: grid; line-height: 1; }
+  .l2 .wm b { font: 800 38px/1 'Baloo 2', sans-serif; white-space: nowrap; letter-spacing: -.01em; color: var(--t-ink); }
+  .l2 .wm b em { font-style: normal; color: var(--t-accent); }
+  .l2 .wm small { margin-top: 6px; font: 600 14px/1 'Pretendard', sans-serif; color: var(--t-soft); letter-spacing: .02em; }
+  .l2.sm { gap: 9px; } .l2.sm .wm b { font-size: 19px; } .l2.sm .wm small { display: none; }
+  /* ── option 3: letter blocks ── */
+  .l3 { display: grid; justify-items: center; gap: 4px; }
+  .l3 .blocks { display: flex; gap: 6px; }
+  .l3 .bk { width: 52px; height: 56px; border-radius: 13px; display: grid; place-items: center; font: 400 38px/1 'Lilita One', sans-serif; color: #fff;
+    background: var(--c); box-shadow: inset 0 3px 0 rgba(255, 255, 255, .35), inset 0 -6px 0 rgba(0, 0, 0, .18), 0 4px 0 rgba(0, 0, 0, .12);
+    text-shadow: 0 2px 0 rgba(0, 0, 0, .25); transform: rotate(var(--r)) translateY(var(--y)); }
+  .l3 .home { display: flex; align-items: center; font: 800 42px/1 'Baloo 2', sans-serif; color: var(--t-ink); letter-spacing: .02em; }
+  .l3 .home svg { width: 36px; height: 36px; margin: 0 1px 4px; }
+  .l3.sm .bk { width: 26px; height: 28px; border-radius: 7px; font-size: 19px; box-shadow: inset 0 2px 0 rgba(255,255,255,.35), inset 0 -3px 0 rgba(0,0,0,.18); }
+  .l3.sm .blocks { gap: 3px; } .l3.sm .home { display: none; }
+  /* ── option 4: friends peeking ── */
+  .l4 { position: relative; padding-top: 44px; }
+  .l4 .wm { font: 700 54px/1 'Fredoka', sans-serif; color: var(--t-ink); letter-spacing: -.01em; white-space: nowrap; }
+  .l4 .wm em { font-style: normal; color: var(--t-accent); }
+  .l4 img { position: absolute; top: 0; height: 58px; filter: drop-shadow(0 3px 3px rgba(0, 0, 0, .18)); }
+  .l4 img.f1 { left: -6px; transform: rotate(-10deg); } .l4 img.f2 { left: 110px; top: 6px; height: 50px; } .l4 img.f3 { right: 92px; transform: rotate(8deg); }
+  .l4.sm { padding-top: 0; display: flex; align-items: center; gap: 8px; } .l4.sm .wm { font-size: 22px; }
+  .l4.sm .faces { display: flex; } .l4.sm .faces img { position: static; height: 34px; margin-right: -10px; transform: none; }
+  /* ── option 5: soft round minimal ── */
+  .l5 { display: flex; align-items: center; gap: 14px; }
+  .l5 .eq { width: 58px; height: 58px; border-radius: 18px; background: var(--navy); display: flex; align-items: center; justify-content: center; gap: 5px; }
+  .dark .l5 .eq, .bar.d .l5 .eq { background: #ffffff; }
+  .l5 .eq i { width: 8px; border-radius: 4px; }
+  .l5 .eq i:nth-child(1) { height: 18px; background: var(--sky); } .l5 .eq i:nth-child(2) { height: 32px; background: var(--orange); } .l5 .eq i:nth-child(3) { height: 24px; background: var(--yellow); }
+  .l5 .wm { font: 800 38px/1 'Sniglet', 'Baloo 2', sans-serif; white-space: nowrap; color: var(--t-ink); letter-spacing: -.01em; }
+  .l5 .wm em { font-style: normal; color: var(--t-accent); }
+  .l5.sm { gap: 9px; } .l5.sm .eq { width: 32px; height: 32px; border-radius: 10px; gap: 3px; } .l5.sm .eq i { width: 4.5px; }
+  .l5.sm .eq i:nth-child(1) { height: 10px; } .l5.sm .eq i:nth-child(2) { height: 17px; } .l5.sm .eq i:nth-child(3) { height: 13px; } .l5.sm .wm { font-size: 19px; }
+  /* ── option 6: Korean title ── */
+  .g6 { width: min(100%, 420px); }
+  .note { margin-top: 22px; color: var(--soft); font-size: 13.5px; line-height: 1.7; }
+  @media (max-width: 980px) { .row { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>공통 타이틀 시안 · Phonics Friends</h1>
+    <p>다섯 시안에 똑같이 넣을 앱 타이틀 후보입니다. 각 후보를 밝은 바탕 · 어두운 바탕 · 작게(상단바·아이콘) 쓸 때로 나란히 놓았습니다. 고르면 그 하나로 모든 시안의 로그인·상단바·안내 화면 제목을 바꿉니다.</p>
+  </header>
+  <div class="opts" id="opts"></div>
+  <p class="note">글꼴: Lilita One · Baloo 2 (프로젝트에 포함), Fredoka · Sniglet · Jua (Google Fonts, 무료 OFL). 캐릭터는 Classmate Friends(보보·타타·누누). 앱 이름 = Phonics Friends(파닉스 프렌즈, 사용자 2026-12-07). 이름은 공용 파일 한 곳에서 바꿀 수 있게 넣을 예정입니다.</p>
+</div>
+
+<script>
+  /* ── logo builders (each returns markup that reads --t-* colours from the tile theme) ── */
+  const C7 = ['var(--blue)', 'var(--orange)', 'var(--yellow)', 'var(--pink)', 'var(--green)', 'var(--purple)', 'var(--sky)'];
+  function gameLogo() {   // 1 — chunky game title like the games' own logos: rainbow letters, white outline, 3D shadow, HOME ribbon
+    const rot = '-6 4 -3 5 -4 3 -5', dys = '0 -7 10 -8 6 -10 8';   // dy (relative) keeps one text chunk, so text-anchor centres the whole word
+    const letters = [...'Phonics'].map((ch, i) => `<tspan style="fill:${C7[i]}">${ch}</tspan>`).join('');
+    const t = (extra) => `<text x="210" y="108" dy="${dys}" rotate="${rot}" text-anchor="middle" font-family="Lilita One" font-size="86" letter-spacing="1" ${extra}>`;
+    return `<svg class="g1" viewBox="0 0 420 200" role="img" aria-label="Phonics Friends">
+      ${t('transform="translate(0 8)" style="fill:var(--t-deep);stroke:var(--t-deep)" stroke-width="22" stroke-linejoin="round"')}Phonics</text>
+      ${t('style="fill:#fff;stroke:#fff" stroke-width="18" stroke-linejoin="round"')}Phonics</text>
+      ${t('')}${letters}</text>
+      <text x="210" y="108" dy="${dys}" rotate="${rot}" text-anchor="middle" font-family="Lilita One" font-size="86" letter-spacing="1" style="fill:#fff;opacity:.28" clip-path="url(#g1top)">Phonics</text>
+      <clipPath id="g1top"><rect x="0" y="0" width="420" height="78"/></clipPath>
+      <g transform="translate(210 160)">
+        <path d="M-132 -20 h264 l-14 20 l14 20 h-264 l14 -20z" style="fill:var(--t-deep)" transform="translate(0 5)"/>
+        <path d="M-132 -20 h264 l-14 20 l14 20 h-264 l14 -20z" style="fill:var(--navy);stroke:#fff" stroke-width="5" stroke-linejoin="round"/>
+        <text x="0" y="13" text-anchor="middle" font-family="Lilita One" font-size="34" letter-spacing="6" fill="#fff">FRIENDS</text>
+      </g></svg>`;
+  }
+  function gameMark() {
+    return `<svg viewBox="0 0 80 80" width="64" height="64"><rect x="4" y="8" width="72" height="68" rx="20" style="fill:var(--t-deep)"/><rect x="4" y="4" width="72" height="68" rx="20" fill="var(--blue)" stroke="#fff" stroke-width="4"/>
+      <text x="40" y="56" text-anchor="middle" font-family="Lilita One" font-size="48" fill="#fff" style="paint-order:stroke;stroke:var(--navy);stroke-width:6px;stroke-linejoin:round">P</text></svg>`;
+  }
+  const HOUSE = (fill, play) => `<svg viewBox="0 0 64 64"><path d="M32 6 6 28v28a4 4 0 0 0 4 4h44a4 4 0 0 0 4-4V28z" fill="${fill}"/><path d="M27 30v16l13-8z" fill="${play}" stroke="${play}" stroke-width="3" stroke-linejoin="round"/></svg>`;
+  const head = (cx, cy, r, c) => `<circle cx="${cx}" cy="${cy}" r="${r}" fill="${c}" stroke="#fff" stroke-width="3"/><circle cx="${cx - r * .32}" cy="${cy - r * .05}" r="${r * .13}" fill="#1b2a4a"/><circle cx="${cx + r * .32}" cy="${cy - r * .05}" r="${r * .13}" fill="#1b2a4a"/><path d="M${cx - r * .3} ${cy + r * .32} q${r * .3} ${r * .26} ${r * .6} 0" fill="none" stroke="#1b2a4a" stroke-width="2.6" stroke-linecap="round"/>`;
+  const FRIENDS3 = head(30, 56, 17, '#ff8a3d') + head(66, 56, 17, '#ffc531') + head(48, 40, 20, '#ffffff');
+  function appIcon(size) {   // 2 — app-store style icon: blue rounded square, white house with a yellow play button
+    return `<svg viewBox="0 0 96 96" width="${size}" height="${size}"><defs><linearGradient id="ai${size}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5a9bff"/><stop offset="1" stop-color="#2b5ce6"/></linearGradient></defs>
+      <rect width="96" height="96" rx="26" fill="url(#ai${size})"/><rect x="3" y="3" width="90" height="44" rx="24" fill="#fff" opacity=".12"/>
+      <g>${FRIENDS3}</g></svg>`;
+  }
+  const app = sm => `<div class="l2 ${sm ? 'sm' : ''}">${appIcon(sm ? 36 : 84)}<div class="wm"><b>Phonics <em>Friends</em></b><small>집에서 하는 파닉스 게임</small></div></div>`;
+  function blocks(sm) {      // 3 — toy letter blocks
+    const r = ['-5deg', '4deg', '-3deg', '5deg', '-4deg', '3deg', '-5deg'], y = ['0px', '-4px', '2px', '-3px', '3px', '-5px', '1px'];
+    return `<div class="l3 ${sm ? 'sm' : ''}"><div class="blocks">${[...'PHONICS'].map((ch, i) => `<span class="bk" style="--c:${C7[i]};--r:${r[i]};--y:${y[i]}">${ch}</span>`).join('')}</div>
+      <div class="home">friends</div></div>`;
+  }
+  const peek = sm => sm
+    ? `<div class="l4 sm"><span class="faces"><img src="assets/chars/bobo-face.webp" alt=""><img src="assets/chars/tata-face.webp" alt=""><img src="assets/chars/nunu-face.webp" alt=""></span><span class="wm" style="margin-left:12px">Phonics <em>Friends</em></span></div>`
+    : `<div class="l4"><img class="f1" src="assets/chars/bobo-face.webp" alt=""><img class="f2" src="assets/chars/tata-face.webp" alt=""><img class="f3" src="assets/chars/nunu-face.webp" alt=""><div class="wm">Phonics <em>Friends</em></div></div>`;
+  const soft = sm => `<div class="l5 ${sm ? 'sm' : ''}"><span class="eq"><i></i><i></i><i></i></span><span class="wm">phonics <em>friends</em></span></div>`;
+  function korean() {        // 6 — Korean title for Korean parents, English underneath
+    const t = (extra) => `<text x="230" y="100" text-anchor="middle" font-family="Jua" font-size="88" ${extra}>`;
+    return `<svg class="g6" viewBox="0 0 460 170" role="img" aria-label="파닉스 프렌즈">
+      ${t('transform="translate(0 7)" style="fill:var(--t-deep);stroke:var(--t-deep)" stroke-width="20" stroke-linejoin="round"')}파닉스 프렌즈</text>
+      ${t('style="fill:#fff;stroke:#fff" stroke-width="16" stroke-linejoin="round"')}파닉스 프렌즈</text>
+      ${t('')}<tspan fill="var(--blue)">파</tspan><tspan fill="var(--orange)">닉</tspan><tspan fill="var(--green)">스</tspan> <tspan fill="var(--pink)">프</tspan><tspan fill="var(--purple)">렌</tspan><tspan fill="var(--sky)">즈</tspan></text>
+      <text x="230" y="150" text-anchor="middle" font-family="Baloo 2" font-weight="800" font-size="24" letter-spacing="9" style="fill:var(--t-ink)">PHONICS FRIENDS</text></svg>`;
+  }
+  const koMark = () => `<svg viewBox="0 0 80 80" width="64" height="64"><circle cx="40" cy="44" r="34" style="fill:var(--t-deep)"/><circle cx="40" cy="40" r="34" fill="var(--blue)" stroke="#fff" stroke-width="4"/><text x="40" y="54" text-anchor="middle" font-family="Jua" font-size="40" fill="#fff">파</text></svg>`;
+
+  const OPTS = [
+    { name: '게임 타이틀형', desc: '게임 로고(Croco Phonics, Toy Catch…)와 같은 계열 — 무지개 글자, 흰 테두리, 입체 그림자, FRIENDS 리본', big: gameLogo, mark: () => gameMark(), bar: () => `<svg viewBox="0 0 420 200" width="118" height="56">${gameLogo().replace(/^<svg[^>]*>|<\/svg>$/g, '')}</svg>` },
+    { name: '앱 아이콘형', desc: '앱스토어 아이콘처럼 — 파란 둥근 사각형 안에 세 친구 얼굴(노랑·주황·하양), 옆에 Phonics Friends 글자. 가장 정돈된 서비스 느낌', big: () => app(false), mark: () => appIcon(64), bar: () => app(true) },
+    { name: '글자 블록형', desc: '장난감 글자 블록 PHONICS + 아래 friends — 파닉스(글자·소리)와 바로 이어짐', big: () => blocks(false), mark: () => `<span class="l3 sm"><span class="blocks"><span class="bk" style="--c:var(--blue);--r:-5deg;--y:0px;width:52px;height:56px;font-size:38px;border-radius:13px">P</span></span></span>`, bar: () => blocks(true) },
+    { name: '캐릭터형', desc: '보보·타타·누누가 글자 위로 빼꼼 — 브랜드 캐릭터를 앞세움, 아이들이 알아보기 쉬움', big: () => peek(false), mark: () => `<div class="l4 sm"><span class="faces"><img src="assets/chars/bobo-face.webp" alt="" style="height:46px"><img src="assets/chars/tata-face.webp" alt="" style="height:46px"><img src="assets/chars/nunu-face.webp" alt="" style="height:46px"></span></div>`, bar: () => peek(true) },
+    { name: '라운드 미니멀형', desc: '소문자 둥근 글자 + 소리 막대 3개(하늘·주황·노랑) — 차분하고 깔끔, 부모 화면에도 잘 어울림', big: () => soft(false), mark: () => `<div class="l5"><span class="eq"><i></i><i></i><i></i></span></div>`, bar: () => soft(true) },
+    { name: '한글 타이틀형', desc: '“파닉스 프렌즈” 한글 둥근 글자 + 아래 영문 — 학부모에게 바로 읽히는 이름', big: korean, mark: koMark, bar: () => `<svg viewBox="0 0 460 170" width="132" height="50">${korean().replace(/^<svg[^>]*>|<\/svg>$/g, '')}</svg>` },
+  ];
+  document.getElementById('opts').innerHTML = OPTS.map((o, i) => `
+    <section class="opt">
+      <div class="ohead"><span class="no">${i + 1}</span><h2>${o.name}</h2><span>${o.desc}</span></div>
+      <div class="row">
+        <div class="tile light"><small class="lbl">밝은 바탕</small>${o.big()}</div>
+        <div class="tile dark"><small class="lbl">어두운 바탕</small>${o.big()}</div>
+        <div class="tile small"><small class="lbl">작게 · 상단바 / 아이콘</small>
+          <div class="bars"><div class="bar l">${o.bar()}<span class="dots"><i></i><i></i></span></div><div class="bar d">${o.bar()}<span class="dots"><i></i><i></i></span></div></div>
+          <div class="light" style="background:transparent">${o.mark()}</div>
+        </div>
+      </div>
+    </section>`).join('');
+</script>
+</body>
+</html>

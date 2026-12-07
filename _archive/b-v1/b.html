@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<base href="../../"><!-- archived 2026-12-07 (user: "시안들에서 a형 b형은 빼줘"); css/js copies live next to this file -->
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sound Shelf — 시안 B</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Do+Hyeon&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="_archive/b-v1/css/b.css">
+</head>
+<body>
+<!-- print filters: tritone (Tata in orange/navy ink), flat ink silhouettes for misregistration, posterize for game covers -->
+<svg class="defs" width="0" height="0" aria-hidden="true" focusable="false">
+  <defs>
+    <filter id="tri-orange" color-interpolation-filters="sRGB">
+      <feColorMatrix type="matrix" values=".3 .59 .11 0 0  .3 .59 .11 0 0  .3 .59 .11 0 0  0 0 0 1 0"/>
+      <feComponentTransfer>
+        <feFuncR type="table" tableValues="0.11 1 0.98"/>
+        <feFuncG type="table" tableValues="0.14 0.42 0.97"/>
+        <feFuncB type="table" tableValues="0.32 0.11 0.94"/>
+      </feComponentTransfer>
+    </filter>
+    <filter id="flat-blue" color-interpolation-filters="sRGB">
+      <feFlood flood-color="#2C5BE8"/><feComposite in2="SourceAlpha" operator="in"/>
+    </filter>
+    <filter id="flat-pink" color-interpolation-filters="sRGB">
+      <feFlood flood-color="#FF4DA6"/><feComposite in2="SourceAlpha" operator="in"/>
+    </filter>
+    <filter id="post" color-interpolation-filters="sRGB">
+      <feComponentTransfer>
+        <feFuncR type="discrete" tableValues="0.1 0.35 0.6 0.82 1"/>
+        <feFuncG type="discrete" tableValues="0.1 0.35 0.6 0.82 1"/>
+        <feFuncB type="discrete" tableValues="0.12 0.38 0.62 0.84 1"/>
+      </feComponentTransfer>
+    </filter>
+  </defs>
+</svg>
+
+<div id="app">
+  <header class="top" id="top">
+    <a class="brand" href="#" data-go="home" aria-label="Sound Shelf home">
+      <span class="brand-face"><img src="assets/chars/tata-face.webp" alt=""></span>
+      <span class="brand-name"><span class="ov"><span class="ov-b">Sound</span><span class="ov-a">Sound</span></span><span class="ov"><span class="ov-b">Shelf</span><span class="ov-a">Shelf</span></span></span>
+    </a>
+    <nav class="tabs" aria-label="Main">
+      <button class="tab" data-go="home" id="tabHome"><i data-ic="shelf"></i><span>Shelf</span></button>
+      <button class="tab" data-go="wordbook" id="tabBook"><i data-ic="book"></i><span>Words</span></button>
+    </nav>
+    <button class="gate" id="gate" aria-label="Parents (hold 2 seconds)">
+      <span class="gate-ring"></span>
+      <i data-ic="lock"></i>
+    </button>
+  </header>
+  <main id="view"></main>
+</div>
+
+<div class="player" id="player" hidden>
+  <div class="player-bar">
+    <button class="pbtn" id="playerBack" aria-label="Back"><i data-ic="back"></i></button>
+    <img class="player-cover" id="playerCover" alt="">
+    <b class="player-title" id="playerTitle"></b>
+  </div>
+  <iframe id="playerFrame" title="game" allow="microphone; autoplay; fullscreen" allowfullscreen></iframe>
+</div>
+
+<div class="celebrate" id="celebrate" hidden></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="js/games.js"></script>
+<script src="_archive/b-v1/js/b.js"></script>
+</body>
+</html>

@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Phonics Home — 시안 C Glass</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link rel="stylesheet" href="css/c.css?v=2be27a7f">
+</head>
+<body>
+
+<!-- line icons (stroke 2) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="f-home" viewBox="0 0 24 24"><path d="M3.6 10.6 12 3.8l8.4 6.8"/><path d="M5.8 9.2V20h12.4V9.2"/><path d="M10 20v-5.4h4V20"/></symbol>
+  <symbol id="f-compass" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.6"/><path d="M15.6 8.4l-2 5.2-5.2 2 2-5.2z"/></symbol>
+  <symbol id="f-sticker" viewBox="0 0 24 24"><path d="M4.2 6.4a2.2 2.2 0 0 1 2.2-2.2h11.2a2.2 2.2 0 0 1 2.2 2.2v7.4l-6 6H6.4a2.2 2.2 0 0 1-2.2-2.2z"/><path d="M13.8 19.8v-3.6a2.4 2.4 0 0 1 2.4-2.4h3.6"/></symbol>
+  <symbol id="f-lock" viewBox="0 0 24 24"><rect x="4.8" y="10.5" width="14.4" height="10" rx="2.6"/><path d="M8.2 10.5V7.8a3.8 3.8 0 0 1 7.6 0v2.7"/></symbol>
+  <symbol id="f-bell" viewBox="0 0 24 24"><path d="M6.2 16.6V11a5.8 5.8 0 0 1 11.6 0v5.6l1.6 1.8H4.6z"/><path d="M10 20.4a2.2 2.2 0 0 0 4 0"/></symbol>
+  <symbol id="f-play" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M8 5.4v13.2a.9.9 0 0 0 1.4.8l10.2-6.6a.9.9 0 0 0 0-1.6L9.4 4.6A.9.9 0 0 0 8 5.4z"/></symbol>
+  <symbol id="f-prev" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M18 6.2v11.6a.8.8 0 0 1-1.3.6L9.4 12.6a.8.8 0 0 1 0-1.2l7.3-5.8a.8.8 0 0 1 1.3.6z"/><rect x="5.6" y="5.6" width="2.4" height="12.8" rx="1.1" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="f-next" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M6 6.2v11.6a.8.8 0 0 0 1.3.6l7.3-5.8a.8.8 0 0 0 0-1.2L7.3 5.6A.8.8 0 0 0 6 6.2z"/><rect x="16" y="5.6" width="2.4" height="12.8" rx="1.1" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="f-list" viewBox="0 0 24 24"><path d="M9 6.5h11M9 12h11M9 17.5h7"/><circle cx="4.6" cy="6.5" r="1"/><circle cx="4.6" cy="12" r="1"/><circle cx="4.6" cy="17.5" r="1"/></symbol>
+  <symbol id="f-heart" viewBox="0 0 24 24"><path d="M12 19.6s-7.6-4.6-7.6-10.1A4.3 4.3 0 0 1 12 7a4.3 4.3 0 0 1 7.6 2.5c0 5.5-7.6 10.1-7.6 10.1z"/></symbol>
+  <symbol id="f-heartf" viewBox="0 0 24 24"><path fill="currentColor" d="M12 19.6s-7.6-4.6-7.6-10.1A4.3 4.3 0 0 1 12 7a4.3 4.3 0 0 1 7.6 2.5c0 5.5-7.6 10.1-7.6 10.1z"/></symbol>
+  <symbol id="f-more" viewBox="0 0 24 24"><circle cx="5.6" cy="12" r="1.4" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.4" fill="currentColor" stroke="none"/><circle cx="18.4" cy="12" r="1.4" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="f-check" viewBox="0 0 24 24"><path d="M5.2 12.6l4.4 4.4 9.2-9.6"/></symbol>
+  <symbol id="f-back" viewBox="0 0 24 24"><path d="M14.6 5.4 8 12l6.6 6.6"/></symbol>
+  <symbol id="f-down" viewBox="0 0 24 24"><path d="M5.6 9.2 12 15.6l6.4-6.4"/></symbol>
+  <symbol id="f-ear" viewBox="0 0 24 24"><path d="M6.8 9.4a5.2 5.2 0 0 1 10.4 0c0 3.2-3.2 4-3.2 7.2a3 3 0 0 1-5.6 1.4"/><path d="M9.8 9.6a2.2 2.2 0 0 1 4.4 0c0 1.4-1.2 1.8-1.6 2.8"/></symbol>
+  <symbol id="f-mic" viewBox="0 0 24 24"><rect x="9" y="3.2" width="6" height="11" rx="3"/><path d="M5.6 11.2a6.4 6.4 0 0 0 12.8 0"/><path d="M12 17.6v3.2"/></symbol>
+  <symbol id="f-two" viewBox="0 0 24 24"><circle cx="8.4" cy="7.4" r="2.8"/><path d="M3.6 19.6v-1.8a4.8 4.8 0 0 1 9.6 0v1.8"/><circle cx="16.4" cy="8.6" r="2.4"/><path d="M15 13.4a4.2 4.2 0 0 1 5.4 4v2.2"/></symbol>
+  <symbol id="f-abc" viewBox="0 0 24 24"><path d="M3.4 17.6 6.6 7.4l3.2 10.2M4.4 14.4h4.4"/><path d="M12.6 7.4v10.2h3a2.6 2.6 0 0 0 0-5.2h-3h2.6a2.5 2.5 0 0 0 0-5z"/><path d="M21.2 9.2a2.8 2.8 0 1 0 0 6.6"/></symbol>
+  <symbol id="f-puzzle" viewBox="0 0 24 24"><path d="M9.2 4.4h3.2a2 2 0 1 1 3.6 1.2v1.6h3.6v3.6h-1.4a2 2 0 1 0 0 3.6h1.4v4.2h-4.2v-1.4a2 2 0 1 0-3.6 0v1.4H4.6v-4.2H6a2 2 0 1 0 0-3.6H4.6V7.2h4.6z"/></symbol>
+  <symbol id="f-clock" viewBox="0 0 24 24"><circle cx="12" cy="12.4" r="8.2"/><path d="M12 8v4.4l2.8 1.8"/></symbol>
+  <symbol id="f-x" viewBox="0 0 24 24"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></symbol>
+  <symbol id="f-sound" viewBox="0 0 24 24"><path d="M4 9.6h3.4L12 5.6v12.8l-4.6-4H4z"/><path d="M15.6 9.2a4 4 0 0 1 0 5.6"/><path d="M18.2 6.6a7.6 7.6 0 0 1 0 10.8"/></symbol>
+  <symbol id="f-replay" viewBox="0 0 24 24"><path d="M4.4 12a7.6 7.6 0 1 0 2.4-5.5"/><path d="M4.4 4.4v4.4h4.4"/></symbol>
+  <symbol id="f-cal" viewBox="0 0 24 24"><rect x="4" y="5.4" width="16" height="14.6" rx="2.6"/><path d="M4 9.8h16M8.4 3.6v3.4M15.6 3.6v3.4"/></symbol>
+  <symbol id="f-layers" viewBox="0 0 24 24"><rect x="4" y="9" width="11" height="11" rx="2.4"/><path d="M8.6 9V6.4A2.4 2.4 0 0 1 11 4h6.6A2.4 2.4 0 0 1 20 6.4V13a2.4 2.4 0 0 1-2.4 2.4H15"/></symbol>
+  <symbol id="f-pad" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="11" rx="4.4"/><path d="M7.6 11v3M6.1 12.5h3"/><path d="M15.6 11.6h.01M17.6 13.6h.01"/></symbol>
+  <symbol id="f-chart" viewBox="0 0 24 24"><path d="M4.4 19.6h15.2"/><path d="M7.4 16v-4.4M12 16V7.6M16.6 16v-6.2"/></symbol>
+  <symbol id="f-sliders" viewBox="0 0 24 24"><path d="M4 7.2h9.2M17.6 7.2H20M4 16.8h2.4M10.8 16.8H20"/><circle cx="15.4" cy="7.2" r="2.2"/><circle cx="8.6" cy="16.8" r="2.2"/></symbol>
+  <symbol id="f-book" viewBox="0 0 24 24"><path d="M3.8 5.6A1.6 1.6 0 0 1 5.4 4H9.6A2.4 2.4 0 0 1 12 6.4v13.4a2 2 0 0 0-2-2H3.8z"/><path d="M20.2 5.6A1.6 1.6 0 0 0 18.6 4h-4.2A2.4 2.4 0 0 0 12 6.4v13.4a2 2 0 0 1 2-2h6.2z"/></symbol>
+  <symbol id="f-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.6"/><path d="M9.6 9.6a2.5 2.5 0 0 1 4.9.7c0 1.7-2.5 2-2.5 3.7"/><path d="M12 17.2h.01"/></symbol>
+  <symbol id="f-user" viewBox="0 0 24 24"><circle cx="12" cy="8.2" r="3.6"/><path d="M5 20a7 7 0 0 1 14 0"/></symbol>
+  <symbol id="f-key" viewBox="0 0 24 24"><circle cx="8" cy="15.4" r="3.8"/><path d="M10.7 12.7 19.4 4M16 7.4l2.6 2.6M13.6 9.8l2 2"/></symbol>
+  <symbol id="f-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="f-trash" viewBox="0 0 24 24"><path d="M4.6 7h14.8M9.4 7V5.2A1.2 1.2 0 0 1 10.6 4h2.8a1.2 1.2 0 0 1 1.2 1.2V7"/><path d="M6.4 7l.9 12a1.6 1.6 0 0 0 1.6 1.4h6.2a1.6 1.6 0 0 0 1.6-1.4l.9-12"/><path d="M10.2 11v5.4M13.8 11v5.4"/></symbol>
+  <symbol id="f-logout" viewBox="0 0 24 24"><path d="M13.6 4.4H6.6a1.8 1.8 0 0 0-1.8 1.8v11.6a1.8 1.8 0 0 0 1.8 1.8h7"/><path d="M10.4 12h9.4M16.6 8.6 20 12l-3.4 3.4"/></symbol>
+  <symbol id="f-swap" viewBox="0 0 24 24"><path d="M5 8.6h13.4L15 5.2"/><path d="M19 15.4H5.6L9 18.8"/></symbol>
+  <symbol id="f-kakao" viewBox="0 0 24 24"><path d="M12 4.6c-4.7 0-8.4 2.9-8.4 6.5 0 2.3 1.5 4.3 3.8 5.5l-.9 3.4 3.8-2.5c.6.1 1.1.1 1.7.1 4.7 0 8.4-2.9 8.4-6.5S16.7 4.6 12 4.6z"/></symbol>
+  <symbol id="f-apple" viewBox="0 0 24 24"><path d="M12 8c-1-1-2.5-1.4-3.9-1-2.5.7-3.7 3.5-2.9 6.8.8 3.3 2.9 6.4 4.7 6.4.8 0 1.3-.5 2.1-.5s1.3.5 2.1.5c1.8 0 3.9-3.1 4.7-6.4.8-3.3-.4-6.1-2.9-6.8-1.4-.4-2.9 0-3.9 1z"/><path d="M12 7.8c0-1.9 1.1-3.3 3-3.8"/></symbol>
+  <symbol id="f-arrow" viewBox="0 0 24 24"><path d="M5 12h13.4M13.2 6.8 18.4 12l-5.2 5.2"/></symbol>
+  <symbol id="f-fwd" viewBox="0 0 24 24"><path d="M9.4 5.4 16 12l-6.6 6.6"/></symbol>
+  <symbol id="f-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.4"/><circle cx="12" cy="12" r="4.4"/><circle cx="12" cy="12" r=".9" fill="currentColor"/></symbol>
+  <symbol id="f-bulb" viewBox="0 0 24 24"><path d="M9.2 17.6h5.6M10 20.6h4"/><path d="M8.4 14.6a6 6 0 1 1 7.2 0c-.7.6-1 1.3-1 2.2v.8H9.4v-.8c0-.9-.3-1.6-1-2.2z"/></symbol>
+  <symbol id="f-micoff" viewBox="0 0 24 24"><path d="M15 10.4V6.2a3 3 0 0 0-5.6-1.5M9 9v2.2a3 3 0 0 0 4.6 2.5"/><path d="M5.6 11.2a6.4 6.4 0 0 0 10.6 4.8M18.4 11.2a6.3 6.3 0 0 1-.5 2.4"/><path d="M12 17.6v3.2M4 4l16 16"/></symbol>
+  <symbol id="f-skip" viewBox="0 0 24 24"><path d="M5 6.6 11 12l-6 5.4zM12.4 6.6l6 5.4-6 5.4z"/></symbol>
+</svg>
+
+<!-- dreamy ground: gradient + floating blurred orbs -->
+<div class="ground" aria-hidden="true"><i class="orb o1"></i><i class="orb o2"></i><i class="orb o3"></i><i class="orb o4"></i><i class="orb o5"></i></div>
+
+<div id="app">
+  <!-- left glass nav rail -->
+  <nav class="rail glass" id="rail">
+    <div class="rbrand" data-brand="sym" data-size="56"></div>
+    <button class="nav on" data-tab="home"><span class="ni"><svg class="ic"><use href="#f-home"/></svg></span><b>Home</b></button>
+    <button class="nav" data-tab="explore"><span class="ni"><svg class="ic"><use href="#f-compass"/></svg></span><b>Explore</b></button>
+    <button class="nav" data-tab="stickers"><span class="ni"><svg class="ic"><use href="#f-sticker"/></svg><em class="nbadge" id="navStickers">4</em></span><b>Stickers</b></button>
+    <button class="nav" data-tab="parent" id="navParent"><span class="ni"><svg class="ic"><use href="#f-lock"/></svg></span><b>Parents</b></button>
+    <button class="nav snd" id="btnSound" aria-label="Sound"><span class="ni"><svg class="ic"><use href="#f-sound"/></svg></span></button>
+  </nav>
+
+  <main class="main">
+    <!-- header -->
+    <header class="head">
+      <div class="hello">
+        <small id="greet">Good Morning</small>
+        <h1><span id="headTitle">Let's play!</span><img src="assets/icons/sparkles.webp" alt=""></h1>
+      </div>
+      <div class="htools">
+        <div class="mixchip glass-soft" id="mixChip"><img src="assets/icons/star.webp" alt=""><b id="mixChipText">1/3</b></div>
+        <button class="lockbtn" id="btnLock" hidden><svg class="ic"><use href="#f-lock"/></svg>잠그기</button>
+        <button class="circ glass-soft" id="btnBell" aria-label="News"><svg class="ic"><use href="#f-bell"/></svg><i class="dot"></i></button>
+        <button class="avatar ch-nunu" id="btnAvatar" aria-label="Who's playing"><span class="avf"><img id="avImg" src="assets/chars/nunu-face.webp" alt=""></span><b id="avName">Sora</b><svg class="ic"><use href="#f-swap"/></svg></button>
+      </div>
+    </header>
+
+    <!-- HOME -->
+    <section class="view home" id="vHome">
+      <!-- now playing -->
+      <div class="np glass" id="np">
+        <div class="nptop">
+          <button class="circ ghost" data-act="queue" aria-label="Mix"><svg class="ic"><use href="#f-list"/></svg></button>
+          <div class="npt"><b>Today's Mix</b><small id="npSub">3 games · 10 min</small></div>
+          <button class="circ ghost" data-tab="explore" aria-label="More"><svg class="ic"><use href="#f-more"/></svg></button>
+        </div>
+        <div class="art" id="art">
+          <div class="artimg"><img id="artImg" src="assets/games/puzzle.webp" alt=""><i class="glare"></i></div>
+          <img class="hero" id="artHero" src="assets/heroes/puzzle.webp" alt="">
+          <span class="trackno" id="trackNo">2</span>
+          <div class="done-badge" id="doneBadge" hidden><svg class="ic"><use href="#f-check"/></svg></div>
+          <div class="allclear" id="allClear" hidden><img src="assets/icons/trophy.webp" alt=""><b>Mix complete!</b></div>
+        </div>
+        <div class="np-title">
+          <div><h2 id="npTitle">Phonics Puzzle</h2><p id="npMeta"></p></div>
+          <button class="circ glass-soft fav" id="btnFav" aria-label="Favourite"><svg class="ic"><use href="#f-heart"/></svg></button>
+        </div>
+        <div class="mixbar">
+          <div class="segs" id="segs"></div>
+          <div class="mixlab"><span id="mixLeft">1/3</span><span id="mixRight"><svg class="ic"><use href="#f-clock"/></svg>10 min</span></div>
+        </div>
+        <div class="transport">
+          <button class="tbtn" data-act="queue" aria-label="Mix list"><svg class="ic"><use href="#f-list"/></svg></button>
+          <button class="tbtn" id="btnPrev" aria-label="Previous"><svg class="ic"><use href="#f-prev"/></svg></button>
+          <button class="bigplay" id="btnPlay" aria-label="Play"><svg class="ic"><use href="#f-play"/></svg></button>
+          <button class="tbtn" id="btnNext" aria-label="Next"><svg class="ic"><use href="#f-next"/></svg></button>
+          <button class="tbtn" data-tab="explore" aria-label="Explore"><svg class="ic"><use href="#f-compass"/></svg></button>
+        </div>
+        <div class="queue" id="queue"></div>
+      </div>
+
+      <!-- right column -->
+      <div class="side">
+        <div class="pick glass" id="pick">
+          <div class="pickimgs" id="pickImgs"></div>
+          <div class="pickbody">
+            <small>Today's Pick</small>
+            <h3 id="pickTitle">Croco Phonics</h3>
+            <p id="pickSub">2 players</p>
+          </div>
+          <img class="pickhero" id="pickHero" src="assets/heroes/croco.webp" alt="">
+          <button class="pickplay" id="btnPick" aria-label="Play pick"><svg class="ic"><use href="#f-play"/></svg></button>
+          <div class="pdots" id="pickDots"></div>
+        </div>
+
+        <div class="block">
+          <div class="bh"><b>Categories</b><button class="see" data-tab="explore">See All</button></div>
+          <div class="cats" id="cats"></div>
+        </div>
+
+        <div class="block grow">
+          <div class="bh"><b>Recently Played</b><button class="see" data-tab="explore">See All</button></div>
+          <div class="recent glass" id="recent"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- EXPLORE -->
+    <section class="view explore" id="vExplore" hidden>
+      <div class="chips" id="chips"></div>
+      <div class="egrid glass" id="egrid"></div>
+    </section>
+
+    <!-- STICKERS -->
+    <section class="view stickers" id="vStickers" hidden>
+      <div class="sbox glass">
+        <div class="sh"><div><small>Mm</small><b>My Stickers</b></div><span class="count glass-soft" id="stCount">4 / 12</span></div>
+        <div class="sgrid" id="sgrid"></div>
+      </div>
+    </section>
+
+    <!-- PARENT CENTER (Korean) — one glass panel: tabs 설정 · 사용 가이드 · 게임 설명 · 자주 묻는 질문 -->
+    <section class="view parent glass" id="vParent" hidden></section>
+  </main>
+</div>
+
+<!-- LOGIN + WHO'S PLAYING (mock: nothing typed is stored) -->
+<section class="auth" id="auth" hidden>
+  <div class="tiles" id="tiles" aria-hidden="true"></div>
+
+  <div class="login glass" id="login" hidden>
+    <div class="lbrand">
+      <h1 class="lbrandlock" data-brand="lock" data-size="76" data-tone="light"></h1>
+      <small>집에서 듣고 말하는 파닉스 플레이리스트</small>
+    </div>
+    <div class="lform">
+      <label class="field"><svg class="ic"><use href="#f-user"/></svg><input id="lid" type="text" placeholder="학부모 아이디" aria-label="학부모 아이디" autocomplete="off" autocapitalize="off" spellcheck="false"></label>
+      <label class="field"><svg class="ic"><use href="#f-key"/></svg><input id="lpw" type="password" placeholder="비밀번호" aria-label="비밀번호" autocomplete="off"></label>
+      <button class="lbtn" data-login="id">로그인<svg class="ic"><use href="#f-arrow"/></svg></button>
+    </div>
+    <div class="leasy-wrap">
+      <div class="lor"><span>간편 로그인</span></div>
+      <div class="leasy">
+        <button class="lkakao" data-login="kakao"><svg class="ic"><use href="#f-kakao"/></svg>카카오로 시작하기</button>
+        <button class="lapple" data-login="apple"><svg class="ic"><use href="#f-apple"/></svg>Apple로 계속하기</button>
+      </div>
+      <button class="lguest" data-login="guest"><svg class="ic"><use href="#f-compass"/></svg>로그인 없이 둘러보기</button>
+      <p class="lnote">시안 화면 · 입력한 아이디와 비밀번호는 저장하지 않아요</p>
+    </div>
+  </div>
+
+  <div class="kids" id="kids" hidden>
+    <h2 class="kt">Who's playing?<img src="assets/icons/sparkles.webp" alt=""></h2>
+    <div class="krow" id="krow"></div>
+  </div>
+</section>
+
+<!-- create kid profile (parent sheet, Korean) -->
+<div class="modal" id="addkid" hidden>
+  <div class="sheet glass" role="dialog" aria-label="아이 프로필 만들기">
+    <button class="circ ghost mx" data-do="closeadd" aria-label="닫기"><svg class="ic"><use href="#f-x"/></svg></button>
+    <div class="akprev"><span class="kface ch-bobo" id="akFace"><img src="assets/chars/bobo-face.webp" alt=""></span><b id="akName">Name</b><em id="akAge">5</em></div>
+    <div class="akform">
+      <h3>아이 프로필 만들기</h3>
+      <span class="flab">이름</span>
+      <label class="field"><svg class="ic"><use href="#f-user"/></svg><input id="akIn" type="text" maxlength="10" placeholder="예: Mina" aria-label="이름" autocomplete="off" spellcheck="false"></label>
+      <span class="flab">나이</span>
+      <div class="opts" id="akAges"></div>
+      <span class="flab">캐릭터 고르기</span>
+      <div class="opts" id="akChs"></div>
+      <div class="akbtns"><button class="pbtn ghost" data-do="closeadd">취소</button><button class="pbtn main" data-do="savekid"><svg class="ic"><use href="#f-check"/></svg>만들기</button></div>
+    </div>
+  </div>
+</div>
+
+<!-- first-run parent guide (slides) -->
+<div class="modal" id="onboard" hidden>
+  <div class="ob glass" role="dialog" aria-label="처음 사용 안내">
+    <div class="obvis" id="obVis"></div>
+    <div class="obtext">
+      <span class="obtag" id="obTag"></span>
+      <div class="obcopy" id="obCopy"></div>
+      <div class="obfoot"><div class="obdots" id="obDots"></div><button class="pbtn ghost" data-do="obskip" id="obSkip"><svg class="ic"><use href="#f-skip"/></svg>건너뛰기</button><button class="pbtn main" data-do="obnext" id="obNext"></button></div>
+    </div>
+  </div>
+</div>
+
+<!-- parent gate -->
+<div class="veil" id="veil" hidden></div>
+<div class="gate glass" id="gate" hidden>
+  <button class="circ ghost gx" id="gateClose" aria-label="Close"><svg class="ic"><use href="#f-x"/></svg></button>
+  <button class="hold" id="hold" aria-label="Hold for parents">
+    <svg class="ringp" viewBox="0 0 104 104"><circle class="bg" cx="52" cy="52" r="48"/><circle class="fg" id="holdRing" cx="52" cy="52" r="48"/></svg>
+    <svg class="ic"><use href="#f-lock"/></svg>
+  </button>
+  <p>부모님 · 2초 동안 꾹 눌러 주세요</p>
+</div>
+
+<!-- game player -->
+<div class="player" id="player" hidden>
+  <div class="pbar glass">
+    <button class="circ glass-soft" id="btnBack" aria-label="Back"><svg class="ic"><use href="#f-down"/></svg></button>
+    <img id="pThumb" alt="">
+    <div class="pt"><small>Now Playing</small><b id="pTitle"></b></div>
+    <div class="pdots2" id="pDots"></div>
+  </div>
+  <iframe id="frame" title="game" allow="microphone; autoplay; fullscreen; accelerometer; gyroscope" allowfullscreen></iframe>
+</div>
+
+<div class="toast glass" id="toast" hidden></div>
+<div class="rotate" aria-hidden="true"><img src="assets/chars/nunu-jump.webp" alt=""><b>Turn sideways</b></div>
+
+<script src="js/games.js?v=42f71110"></script>
+<script src="js/guide.js?v=138ce474"></script>
+<script src="js/fullplay.js?v=4650f654"></script>
+<script src="js/brand.js?v=0e39c779"></script>
+<script src="js/c.js?v=7dacc0a3"></script>
+</body>
+</html>

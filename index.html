@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Phonics Friends 시안</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+  @font-face { font-family: 'Baloo 2'; src: url('assets/fonts/Baloo2.woff2') format('woff2'); font-weight: 400 800; }
+  :root {
+    --bg: #f4f2ee; --card: #ffffff; --ink: #20263a; --soft: #6b7186; --line: #e4e1da; --chip: #f0eee9;
+    --a: #ff5f9c; --b: #12131f; --c: #8f7cf6; --d: #5b4fe0; --e: #2f5bff; --on: #ffffff;
+    --shadow: 0 1px 0 var(--line), 0 10px 30px rgba(30, 30, 50, .07);
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font-family: 'Pretendard', 'Apple SD Gothic Neo', system-ui, sans-serif; }
+  .wrap { max-width: 1240px; margin: 0 auto; padding: 48px 24px 64px; }
+  header h1 { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; padding-top: 18px; }
+  header h1 .h1t { font-size: 30px; color: var(--soft); }
+  header h1 { margin: 0; font: 800 40px/1.1 'Baloo 2', 'Pretendard', sans-serif; letter-spacing: -.01em; }
+  header p { margin: 10px 0 0; color: var(--soft); font-size: 16px; line-height: 1.6; max-width: 860px; }
+  .games { display: flex; gap: 6px; margin-top: 18px; flex-wrap: wrap; }
+  .games img { width: 96px; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 8px; display: block; box-shadow: 0 1px 0 var(--line); }
+  .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; margin-top: 32px; }
+  .cc { background: var(--card); border-radius: 22px; overflow: hidden; box-shadow: var(--shadow); display: flex; flex-direction: column; }
+  .shot { position: relative; aspect-ratio: 16 / 10; background: var(--chip); }
+  .shot img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .strip { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; padding: 4px; background: var(--chip); }
+  .strip img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; border-radius: 6px; display: block; }
+  .body { padding: 18px 20px 20px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
+  .tag { align-self: flex-start; font-weight: 800; font-size: 13px; letter-spacing: .08em; color: var(--on); border-radius: 999px; padding: 2px 10px; }
+  .cc.a .tag, .cc.a .btn.main { background: var(--a); }
+  .cc.b .tag, .cc.b .btn.main { background: var(--b); }
+  .cc.c .tag, .cc.c .btn.main { background: var(--c); }
+  .cc.d .tag, .cc.d .btn.main { background: var(--d); }
+  .cc.e .tag, .cc.e .btn.main { background: var(--e); }
+  .flowlink { display: inline-flex; align-items: center; gap: 8px; margin-top: 18px; height: 44px; padding: 0 16px; border-radius: 12px; background: var(--ink); color: var(--on); text-decoration: none; font-weight: 700; font-size: 14.5px; }
+  .flowlink svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+  .flowlink.alt { margin-left: 8px; background: var(--card); color: var(--ink); box-shadow: var(--shadow); }
+  h3.sec { margin: 40px 0 0; font-size: 20px; letter-spacing: -.01em; }
+  h3.sec + .grid { margin-top: 16px; }
+  .grid.two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  h2 { margin: 0; font-size: 23px; line-height: 1.25; letter-spacing: -.01em; }
+  h2 small { display: block; font-size: 14px; color: var(--soft); font-weight: 600; margin-top: 2px; }
+  .lead { margin: 0; color: var(--soft); font-size: 14.5px; line-height: 1.6; }
+  dl { margin: 4px 0 0; display: grid; grid-template-columns: 64px 1fr; gap: 6px 10px; font-size: 13.5px; line-height: 1.5; }
+  dt { color: var(--soft); font-weight: 700; }
+  dd { margin: 0; }
+  .btns { display: flex; gap: 8px; margin-top: auto; padding-top: 8px; }
+  .btn { flex: 1; display: inline-flex; align-items: center; justify-content: center; gap: 6px; height: 44px; border-radius: 12px; font-weight: 800; font-size: 15px; text-decoration: none; color: var(--ink); background: var(--chip); }
+  .btn.main { color: var(--on); }
+  .btn svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+  section.cmp { margin-top: 36px; background: var(--card); border-radius: 22px; padding: 24px 26px; box-shadow: var(--shadow); overflow-x: auto; }
+  section.cmp h3 { margin: 0 0 14px; font-size: 20px; }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; line-height: 1.5; min-width: 860px; }
+  th, td { text-align: left; vertical-align: top; padding: 10px 12px; border-top: 1px solid var(--line); }
+  thead th { border-top: 0; font-size: 13px; letter-spacing: .04em; }
+  thead th span { display: inline-block; color: var(--on); border-radius: 999px; padding: 1px 9px; font-weight: 800; }
+  thead th.a span { background: var(--a); } thead th.b span { background: var(--b); } thead th.c span { background: var(--c); }
+  thead th.d span { background: var(--d); } thead th.e span { background: var(--e); }
+  tbody th { color: var(--soft); font-weight: 700; width: 120px; white-space: nowrap; }
+  .notes { margin: 16px 0 0; padding-left: 18px; color: var(--soft); font-size: 13.5px; line-height: 1.7; }
+  code { background: var(--chip); border-radius: 6px; padding: 1px 6px; font-size: 12.5px; }
+  .tones { display: flex; flex-wrap: wrap; gap: 6px; }
+  .tones a { display: inline-flex; align-items: center; gap: 6px; height: 26px; padding: 0 10px 0 4px; border-radius: 999px; background: var(--chip); color: var(--ink); text-decoration: none; font-size: 12.5px; font-weight: 700; }
+  .tones a::before { content: ''; width: 18px; height: 18px; border-radius: 50%; background: linear-gradient(180deg, var(--t1), var(--t2)); }
+  @media (max-width: 980px) { .grid { grid-template-columns: 1fr; } header h1 { font-size: 32px; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1><span data-brand="lock" data-size="64" data-tone="light"></span><span class="h1t">시안 5종</span></h1>
+    <p>파닉스 게임 9개를 집에서 하는 가정학습 앱. 게임 런처형 4종(A·B·C·D)은 받은 레퍼런스마다 하나씩 화면 구조와 톤을 다르게 만들었고, E는 부모 폰에서 계획해 아이에게 넘겨주는 안입니다. 게임은 배포된 실제 게임이 앱 안에서 열립니다.</p>
+    <div class="games" id="games"></div>
+    <a class="flowlink" href="flows.html?v=e68cdcf9"><svg viewBox="0 0 24 24"><path d="M4 12h12M12 6l6 6-6 6"/></svg>다섯 시안 흐름 한눈에 보기 · 로그인부터 게임까지</a>
+    <a class="flowlink alt" href="brand.html"><svg viewBox="0 0 24 24"><path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.4 6.7 19.4l1.2-6L3.4 9.3l6-.7z"/></svg>공통 로고 Phonics Friends</a>
+  </header>
+
+  <h3 class="sec">게임 런처형 · 레퍼런스별 4종</h3>
+  <div class="grid two">
+    
+
+    <article class="cc a">
+      <div class="shot"><img src="assets/shots/a-home.webp?v=0af68b97" alt="A 홈"></div>
+      <div class="strip"><img src="assets/shots/a-2.webp?v=79e70e06" alt="로그인"><img src="assets/shots/a-3.webp?v=fd8a9303" alt="아이 선택"><img src="assets/shots/a-4.webp?v=bce0016e" alt="게임 설명"></div>
+      <div class="body">
+        <span class="tag">A</span>
+        <h2>Character Cards · 캐릭터 카드<small>탐색형 — 게임 캐릭터 카드를 넘기며 고름</small></h2>
+        <p class="lead">흰 캔버스에 게임별 색 카드, 게임 캐릭터가 카드 위로 튀어나옵니다. 끌어서 넘기고, 카드를 누르면 카드가 커지며 타이틀 화면과 PLAY. 아래 TODAY 줄에 오늘의 3판.</p>
+        <dl><dt>기기</dt><dd>태블릿 가로</dd><dt>스타일</dt><dd>화이트 프리미엄 — 게임 색 카드 + 캐릭터 누끼, 1P·2P·듣기·말하기 칩</dd><dt>참고</dt><dd>Disney Characters 카드 캐러셀</dd></dl>
+        <div class="btns">
+          <a class="btn main" href="a.html?reset&v=9d1fa006"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z"/></svg>로그인부터 보기</a>
+          <a class="btn" href="flows.html#a"><svg viewBox="0 0 24 24"><path d="M4 12h12M12 6l6 6-6 6"/></svg>흐름 보기</a>
+        </div>
+      </div>
+    </article>
+
+    <article class="cc b">
+      <div class="shot"><img src="assets/shots/b-home.webp?v=988c73ed" alt="B 홈"></div>
+      <div class="strip"><img src="assets/shots/b-2.webp?v=ceb187a4" alt="로그인"><img src="assets/shots/b-3.webp?v=473856bf" alt="아이 선택"><img src="assets/shots/b-4.webp?v=731fce39" alt="게임 설명"></div>
+      <div class="body">
+        <span class="tag">B</span>
+        <h2>Neon Arcade · 네온 아케이드<small>로비형 — 오늘의 게임 · 인기 · 전체 줄</small></h2>
+        <p class="lead">다크 배경에 형광 그라데이션. 가운데 TODAY'S GAME 카드에 캐릭터와 네온 링, 왼쪽 MY GAMES, 오른쪽 POPULAR, 아래 기울어진 ALL GAMES 카드 줄.</p>
+        <dl><dt>기기</dt><dd>태블릿 가로</dd><dt>스타일</dt><dd>다크 네온 — 벤토 배치, 핑크·보라 알약 버튼, 3D 기울기</dd><dt>참고</dt><dd>다크 게임 스토어 UI</dd></dl>
+        <div class="btns">
+          <a class="btn main" href="b.html?reset&v=2be78463"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z"/></svg>로그인부터 보기</a>
+          <a class="btn" href="flows.html#b"><svg viewBox="0 0 24 24"><path d="M4 12h12M12 6l6 6-6 6"/></svg>흐름 보기</a>
+        </div>
+      </div>
+    </article>
+
+    <article class="cc c">
+      <div class="shot"><img src="assets/shots/c-home.webp?v=97dc86ba" alt="C 홈"></div>
+      <div class="strip"><img src="assets/shots/c-2.webp?v=eb0e1c68" alt="로그인"><img src="assets/shots/c-3.webp?v=8592ba39" alt="아이 선택"><img src="assets/shots/c-4.webp?v=8ecec3d7" alt="게임 설명"></div>
+      <div class="body">
+        <span class="tag">C</span>
+        <h2>Glass Playlist · 글래스 플레이리스트<small>재생목록형 — 오늘의 3판을 음악처럼 ⏮ ▶ ⏭</small></h2>
+        <p class="lead">음악앱의 재생 화면처럼 Today's Mix: 큰 앨범아트(타이틀 화면)와 캐릭터, 진행 막대, 이전·재생·다음. 오른쪽 Today's Pick, 카테고리 원형 아이콘, 최근 플레이.</p>
+        <dl><dt>기기</dt><dd>태블릿 가로</dd><dt>스타일</dt><dd>글래스모피즘 — 라벤더 그라데이션, 반투명 유리 카드</dd><dt>참고</dt><dd>글래스 음악앱 UI</dd></dl>
+        <div class="btns">
+          <a class="btn main" href="c.html?reset&v=e84a4a17"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z"/></svg>로그인부터 보기</a>
+          <a class="btn" href="flows.html#c"><svg viewBox="0 0 24 24"><path d="M4 12h12M12 6l6 6-6 6"/></svg>흐름 보기</a>
+        </div>
+      </div>
+    </article>
+
+    <article class="cc d">
+      <div class="shot"><img src="assets/shots/d-home.webp?v=bb7de919" alt="D 홈"></div>
+      <div class="strip"><img src="assets/shots/d-2.webp?v=14b93157" alt="로그인"><img src="assets/shots/d-3.webp?v=6e8f8231" alt="꾸미기 방"><img src="assets/shots/d-4.webp?v=c6bc6489" alt="부모님 센터"></div>
+      <div class="body">
+        <span class="tag">D</span>
+        <h2>Character Room · 캐릭터 룸<small>꾸미기형 — 별로 아이템을 사서 캐릭터에게 입힘</small></h2>
+        <p class="lead">첫 화면은 아이 캐릭터, 오늘의 게임 육각 버튼, PLAY만 남겼어요. 가방을 누르면 꾸미기 방이 열리고, 별로 산 아이템을 손가락으로 끌어 원하는 자리에 붙여요. 게임을 끝내면 SURPRISE! 새 아이템.</p>
+        <dl><dt>기기</dt><dd>태블릿 가로</dd><dt>스타일</dt><dd>밝은 노랑 단색 바탕 + 게임 색 카드, 민트 팝업 머리 · 바탕색은 <code>?ground=</code>로 바꿔 보기</dd><dt>참고</dt><dd>래비드 캐릭터·가방 화면, 핀 캐릭터 선택 UI</dd></dl>
+        <div class="btns">
+          <a class="btn main" href="d.html?reset&v=b2c3790a"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z"/></svg>로그인부터 보기</a>
+          <a class="btn" href="flows.html#d"><svg viewBox="0 0 24 24"><path d="M4 12h12M12 6l6 6-6 6"/></svg>흐름 보기</a>
+        </div>
+      </div>
+    </article>
+  </div>
+
+  <h3 class="sec">구조가 다른 안</h3>
+  <div class="grid two">
+    
+
+    <article class="cc e">
+      <div class="shot"><img src="assets/shots/e-home.webp?v=676e5979" alt="E 홈"></div>
+      <div class="strip"><img src="assets/shots/e-2.webp?v=06881127" alt="로그인"><img src="assets/shots/e-3.webp?v=6c36f4e1" alt="게임 설명"><img src="assets/shots/e-4.webp?v=02c9ea61" alt="설정"></div>
+      <div class="body">
+        <span class="tag">E</span>
+        <h2>Family · 부모 동반형<small>부모가 계획·기록하고 아이 모드로 넘겨줌</small></h2>
+        <p class="lead">부모 폰 앱(세로)에서 이번 주 수업과 연결된 오늘의 3판을 보고 "아이에게 넘겨주기"를 누르면 화면이 가로로 돌아 아이 모드가 됩니다. 2인 게임은 "함께" 탭에.</p>
+        <dl><dt>기기</dt><dd>부모 폰 세로 → 아이 모드 가로</dd><dt>스타일</dt><dd>깔끔한 서비스 UI — 흰 카드, 라인 아이콘, 파랑 한 색</dd><dt>튜터</dt><dd>누누 (작은 아바타)</dd></dl>
+        <div class="btns">
+          <a class="btn main" href="e.html?reset&v=d3b28730"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z"/></svg>로그인부터 보기</a>
+          <a class="btn" href="flows.html#e"><svg viewBox="0 0 24 24"><path d="M4 12h12M12 6l6 6-6 6"/></svg>흐름 보기</a>
+        </div>
+      </div>
+    </article>
+  </div>
+
+  <section class="cmp">
+    <h3>한눈에 비교</h3>
+    <table><thead><tr><th></th><th class="a"><span>A</span> 카드</th><th class="b"><span>B</span> 네온</th><th class="c"><span>C</span> 글래스</th><th class="d"><span>D</span> 캐릭터</th><th class="e"><span>E</span> 부모</th></tr></thead><tbody><tr><th>레퍼런스</th><td>Disney 카드 캐러셀</td><td>다크 게임 스토어</td><td>글래스 음악앱</td><td>래비드 캐릭터 화면</td><td>서비스 앱</td></tr><tr><th>고르는 방식</th><td>캐릭터 카드 넘기기</td><td>오늘의 게임 + 인기 목록</td><td>재생목록 ⏮ ▶ ⏭</td><td>캐릭터 둘레 육각 버튼</td><td>부모가 넘겨줌</td></tr><tr><th>보상</th><td>도장 · 색종이</td><td>네온 연출 · 스티커</td><td>체크 · 스티커 토스트</td><td>SURPRISE 아이템 → 꾸미기</td><td>부모 홈 체크</td></tr><tr><th>톤</th><td>화이트 + 게임 색</td><td>다크 네온</td><td>라벤더 글래스</td><td>노랑 단색 + 민트</td><td>흰 카드 + 파랑</td></tr><tr><th>2인 게임</th><td>2P 필터 칩</td><td>POPULAR 목록</td><td>Together 카테고리</td><td>Together 육각</td><td>함께 탭</td></tr></tbody></table>
+    <ul class="notes">
+      <li>공통 흐름: 로그인 → 아이 선택(아이마다 기록 따로) → 첫 사용 가이드 → 홈. 부모님 센터(2초 잠금) = 설정 · 사용 가이드 · 게임 설명 · 자주 묻는 질문. 게임은 상단바 없이 화면 전체로 열리고, 게임의 나가기 버튼이나 뒤로 가기로 앱에 돌아와요(나가기가 없는 Run·Word Mashup은 위 가운데 작은 손잡이 → HOME).</li>
+      <li>공통: 아이 화면 글자는 영어 + 아이콘, 부모 화면은 한국어 · 튜터는 목소리만(말풍선 없음) · 주는 월~금 · 부모 영역은 2초 누르기 잠금 · 오늘의 3판 = Toy Catch → Puzzle → Run.</li>
+      <li>게임 기록은 각 게임 사이트(github.io)에 저장돼 앱이 아직 못 읽습니다 — 진도·리포트 숫자는 샘플입니다. 게임을 닫으면 "끝낸 것"으로 처리합니다.</li>
+      <li>앱 이름 = Phonics Friends. 로고(<code>js/brand.js</code>)는 다섯 시안이 같이 씁니다 — 보보·타타·누누가 차례로 틀에서 솟아오르고 틀 색이 그 친구 색으로 바뀝니다.</li>
+      <li>게임 캐릭터 누끼·로고는 각 게임 저장소에서 가져왔습니다(Run = 타타, Word Mashup = 해바라기 카드). 3D 아이콘 = Fluent Emoji(MIT).</li>
+      <li>주소 옵션: <code>?reset</code> 로그인부터(처음 상태) · <code>?login</code> 로그인 화면만.</li>
+    </ul>
+  </section>
+</div>
+<script src="js/brand.js?v=0e39c779"></script>
+<script src="js/games.js?v=42f71110"></script>
+<script>
+  document.getElementById('games').innerHTML = GAMES.map(g => `<img src="${g.img}" alt="${g.title}" title="${g.title}">`).join('');
+</script>
+</body>
+</html>

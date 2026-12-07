@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Phonics Home · 시안 E Family</title>
+<meta name="description" content="부모 앱이 로그인·아이 선택 후 오늘의 놀이를 정하고 기록하며, 아이 모드로 넘겨주는 파닉스 가정학습 앱 시안 (부모 가이드 포함)">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link rel="stylesheet" href="css/e.css?v=07198b15">
+</head>
+<body>
+<div class="backdrop">
+  <div class="label">시안 E · Family</div>
+  <div class="holder" id="holder">
+    <div class="device" id="device">
+      <div class="island" aria-hidden="true"></div>
+      <div class="screen" id="screen">
+
+        <!-- 부모 앱 (세로) -->
+        <div class="parent" id="parent">
+          <div class="statusbar" aria-hidden="true">
+            <span class="sb-time">9:41</span>
+            <span class="sb-icons" id="sbIcons"></span>
+          </div>
+          <main class="views" id="views">
+            <section class="view full" data-view="login" id="vLogin"></section>
+            <section class="view full" data-view="kids" id="vKids"></section>
+            <section class="view full" data-view="addkid" id="vAddkid"></section>
+            <section class="view full" data-view="onboard" id="vOnboard"></section>
+            <section class="view" data-view="home" id="vHome"></section>
+            <section class="view" data-view="together" id="vTogether"></section>
+            <section class="view" data-view="together-detail" id="vDetail"></section>
+            <section class="view" data-view="report" id="vReport"></section>
+            <section class="view" data-view="settings" id="vSettings"></section>
+            <section class="view" data-view="guide" id="vGuide"></section>
+            <section class="view" data-view="games-guide" id="vGamesGuide"></section>
+            <section class="view" data-view="game-guide" id="vGameGuide"></section>
+            <section class="view" data-view="faq" id="vFaq"></section>
+          </main>
+          <nav class="tabbar" id="tabbar"></nav>
+          <div class="sheet" id="sheet" aria-hidden="true"></div>
+          <div class="toast" id="toast" role="status"></div>
+        </div>
+
+        <!-- 아이 모드 (가로) -->
+        <div class="kid" id="kid" aria-hidden="true"></div>
+
+        <!-- 게임 (가로, iframe) -->
+        <div class="player" id="player" aria-hidden="true">
+          <iframe id="gameFrame" title="game" allow="microphone; autoplay; fullscreen" allowfullscreen></iframe>
+          <button class="player-back" id="playerBack" aria-label="Back"></button>
+        </div>
+
+        <!-- 실제 폰 세로일 때 -->
+        <div class="rotate-hint" id="rotateHint" aria-hidden="true">
+          <div class="rh-phone"></div>
+          <b>Turn your phone</b>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<script src="js/games.js?v=42f71110"></script>
+<script src="js/guide.js?v=138ce474"></script>
+<script src="js/fullplay.js?v=4650f654"></script>
+<script src="js/brand.js?v=0e39c779"></script>
+<script src="js/e.js?v=365fbbd8"></script>
+</body>
+</html>

@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Phonics Friends 흐름</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+  @font-face { font-family: 'Baloo 2'; src: url('assets/fonts/Baloo2.woff2') format('woff2'); font-weight: 400 800; }
+  :root {
+    --bg: #f4f2ee; --card: #ffffff; --ink: #20263a; --soft: #6b7186; --line: #e4e1da; --chip: #f0eee9; --on: #ffffff;
+    --a: #ff5f9c; --b: #12131f; --c: #8f7cf6; --d: #3f8ff0; --e: #2f5bff;
+    --shadow: 0 1px 0 var(--line), 0 10px 30px rgba(30, 30, 50, .07);
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font-family: 'Pretendard', 'Apple SD Gothic Neo', system-ui, sans-serif; }
+  .wrap { max-width: 1560px; margin: 0 auto; padding: 40px 24px 64px; }
+  header { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+  header h1 { margin: 0; font: 800 36px/1.1 'Baloo 2', 'Pretendard', sans-serif; letter-spacing: -.01em; }
+  header p { margin: 8px 0 0; color: var(--soft); font-size: 15px; line-height: 1.6; }
+  .back { display: inline-flex; align-items: center; gap: 6px; height: 40px; padding: 0 14px; border-radius: 12px; background: var(--card); color: var(--ink); text-decoration: none; font-weight: 700; font-size: 14px; box-shadow: var(--shadow); }
+  .back svg, .open svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+  .legend { display: grid; grid-template-columns: 210px repeat(7, minmax(0, 1fr)); gap: 10px; margin: 26px 0 10px; position: sticky; top: 0; z-index: 2; background: var(--bg); padding: 10px 0; }
+  .legend span { font-size: 13px; font-weight: 700; color: var(--soft); display: flex; align-items: center; gap: 6px; }
+  .legend span i { font-style: normal; width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; background: var(--ink); color: var(--on); font-size: 12px; }
+  .row { display: grid; grid-template-columns: 210px repeat(7, minmax(0, 1fr)); gap: 10px; align-items: stretch; padding: 14px 0; border-top: 1px solid var(--line); scroll-margin-top: 60px; }
+  .who { display: flex; flex-direction: column; gap: 6px; padding-right: 8px; }
+  .tag { align-self: flex-start; font-weight: 800; font-size: 13px; letter-spacing: .08em; color: var(--on); border-radius: 999px; padding: 2px 10px; }
+  .row.a .tag, .row.a .open { background: var(--a); } .row.b .tag, .row.b .open { background: var(--b); } .row.c .tag, .row.c .open { background: var(--c); }
+  .row.d .tag, .row.d .open { background: var(--d); } .row.e .tag, .row.e .open { background: var(--e); }
+  .who b { font-size: 17px; line-height: 1.3; }
+  .who small { color: var(--soft); font-size: 13px; line-height: 1.5; }
+  .open { align-self: flex-start; margin-top: 4px; display: inline-flex; align-items: center; gap: 6px; height: 36px; padding: 0 12px; border-radius: 10px; color: var(--on); text-decoration: none; font-weight: 700; font-size: 13px; }
+  .step { position: relative; display: flex; flex-direction: column; gap: 6px; text-decoration: none; color: var(--ink); }
+  .step .pic { height: 150px; border-radius: 12px; background: var(--card); box-shadow: var(--shadow); display: grid; place-items: center; overflow: hidden; transition: transform .15s, box-shadow .15s; }
+  .step .pic img { max-width: 100%; max-height: 150px; display: block; object-fit: contain; }
+  .row.e .step .pic { background: var(--chip); padding: 8px; height: 230px; }
+  .row.e .step .pic img { max-height: 214px; }
+  .row.e .step:not(:last-child)::after { top: 108px; }
+  .step:hover .pic { transform: translateY(-3px); box-shadow: 0 1px 0 var(--line), 0 16px 34px rgba(30, 30, 50, .14); }
+  .step small { font-size: 12.5px; color: var(--soft); line-height: 1.4; }
+  .step:not(:last-child)::after { content: ''; position: absolute; right: -9px; top: 68px; width: 8px; height: 14px; background: var(--soft); opacity: .35;
+    clip-path: polygon(0 0, 100% 50%, 0 100%); }
+  .note { margin-top: 22px; color: var(--soft); font-size: 13.5px; line-height: 1.7; }
+  @media (max-width: 1100px) {
+    .legend { display: none; }
+    .row { grid-template-columns: repeat(7, 220px); overflow-x: auto; }
+    .who { grid-column: 1 / -1; flex-direction: row; flex-wrap: wrap; align-items: center; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <h1>시안별 흐름 · 로그인부터</h1>
+      <p>다섯 시안을 같은 순서로 놓았습니다. 그림을 누르면 그 화면이 바로 열립니다(로그인은 처음 상태로 열림).</p>
+    </div>
+    <a class="back" href="index.html?v=041e702f"><svg viewBox="0 0 24 24"><path d="M15 5.5 8.5 12l6.5 6.5"/></svg>시안 비교로</a>
+  </header>
+  <div class="legend" aria-hidden="true"><span></span></div>
+  <div id="rows"></div>
+  <p class="note">로그인은 흉내만 냅니다(아무 값이나 통과, 비밀번호는 저장 안 함). 7번 게임 화면은 상단바 없이 화면 전체로 열리고, 게임의 나가기 버튼이나 뒤로 가기로 앱에 돌아옵니다.</p>
+</div>
+<script>
+  const STEPS = ['로그인', '아이 선택', '아이 추가', '첫 사용 가이드', '홈', '학부모 센터 · 게임 설명', '게임 (전체 화면)'];
+  const LINK = ['?reset', '?go=kids', '?go=addkid', '?go=onboard', '?go=home', '?go=parent-game&arg=croco', '?go=player&arg=puzzle'];
+  const E_LINK = ['?reset', '?go=kids', '?go=addkid', '?go=onboard', '?go=home', '?go=game-guide&arg=croco', '?go=play&arg=puzzle'];
+  const ROWS = [
+    ['a', 'Character Cards · 캐릭터 카드', '흰 캔버스 + 게임 색 카드'],
+    ['b', 'Neon Arcade · 네온 아케이드', '다크 네온 로비'],
+    ['c', 'Glass Playlist · 글래스 플레이리스트', '라벤더 유리 · 재생목록'],
+    ['d', 'Character Room · 캐릭터 룸', '게임 카드 + 꾸미기'],
+    ['e', 'Family · 부모 동반형', '부모 폰 → 아이 모드'],
+  ];
+  const V = document.querySelector('meta[name="flows-v"]')?.content || '';
+  document.querySelector('.legend').innerHTML = '<span></span>' + STEPS.map((s, i) => `<span><i>${i + 1}</i>${s}</span>`).join('');
+  document.getElementById('rows').innerHTML = ROWS.map(([k, name, sub]) => {
+    const link = k === 'e' ? E_LINK : LINK;
+    return `<section class="row ${k}" id="${k}">
+      <div class="who"><span class="tag">${k.toUpperCase()}</span><b>${name}</b><small>${sub}</small>
+        <a class="open" href="${k}.html?reset"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z"/></svg>로그인부터 열기</a></div>
+      ${STEPS.map((s, i) => `<a class="step" href="${k}.html${link[i]}"><span class="pic"><img loading="lazy" src="assets/flows/${k}-${i + 1}.webp${V}" alt="${s}"></span><small>${i + 1} · ${s}</small></a>`).join('')}
+    </section>`;
+  }).join('');
+</script>
+</body>
+</html>
