@@ -266,6 +266,13 @@
     const ids = ['phonics-run', 'puzzle', 'eye-catch', 'toy-catch', 'croco', 'phonics-match'], rot = [-4, 3, -2, 2, -3, 4];
     $('#lCollage').innerHTML = ids.map((id, i) => { const g = G(id);
       return `<span class="cd lgc" style="--gcol:${g.color};--rot:${rot[i]}deg;--dl:${(i * .07).toFixed(2)}s"><img class="gh" src="${g.hero}" alt=""><b class="ttl2">${g.title}</b></span>`; }).join('');
+    // background wall (user 2026-12-08): game-card columns flowing up / down in turn; every other slot is left empty, offset per
+    // column, so the wall reads as a light checkerboard instead of a packed grid. Each column is doubled for a seamless loop.
+    const COLS = 9, SLOTS = 6, GS = window.GAMES;
+    $('#lWall').innerHTML = Array.from({ length: COLS }, (_, c) => {
+      const slots = Array.from({ length: SLOTS }, (_, k) => (k + c) % 2 ? '<i class="wgap"></i>' : (() => { const g = GS[(c * 4 + k * 3) % GS.length];
+        return `<span class="cd wc" style="--gcol:${g.color}"><img class="gh" src="${g.hero}" alt="" loading="lazy"><b class="ttl2">${g.title}</b></span>`; })()).join('');
+      return `<div class="wcol ${c % 2 ? 'dn' : ''}" style="--wd:${(44 + (c % 3) * 6)}s">${slots}${slots}</div>`; }).join('');
   }
   function render(swap) { renderTop(); renderBody(swap); renderToday(); renderLv(); renderRoster(); renderPack(); }
 
