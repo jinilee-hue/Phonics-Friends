@@ -210,12 +210,22 @@
 
   /* ── login + select player ───────────────────────── */
   let authView = null, authT = 0, pickT = 0, newKidId = null;
+  function syncFloorCards() {
+    const ring = $('#lring'); if (!ring) return;
+    const u = Math.min(innerHeight / 100, innerWidth / 177.78), speed = 10 * u / 1.3;            // px per second along the floor
+    const plane = ring.parentElement.offsetHeight || innerHeight * .4 * 4.2;   // the plane is 420 % of the 40 %-high floor box (0 while the login is hidden)
+    const dur = (plane + 14 * u) / speed, cards = ring.children;
+    ring.style.setProperty('--ph', plane + 'px');
+    [...cards].forEach((c, i) => { c.style.animationDuration = dur.toFixed(2) + 's'; c.style.animationDelay = (-(i / cards.length) * dur).toFixed(2) + 's'; });
+  }
+  addEventListener('resize', () => syncFloorCards());
   function renderLoginRow() {
     const ids = ['phonics-run', 'eye-catch', 'magic-block', 'croco', 'toy-catch', 'puzzle', 'phonics-match', 'ring-ding-dong'];
-    { const ring = $('#lring');   // game cards lying on the grid floor, gliding in from the horizon, then standing up and flying off
-      const LANES = [7, 19, 31, 43, 57, 69, 81, 93], N = 16, DUR = 11;   // lane = screen x %; the floor plane is 220 % wide (-60 % … 160 %)
-      if (ring) ring.innerHTML = Array.from({ length: N }, (_, i) => { const g = window.GAMES[(i * 5) % window.GAMES.length], x = 27.27 + LANES[(i * 3) % LANES.length] * .4545;
-        return `<span class="rc" style="--x:${x.toFixed(2)}%;--c:${g.color};animation-delay:${(-i * DUR / N).toFixed(2)}s;--dur:${DUR}s"><span class="rf"><img src="${g.hero}" alt=""><b>${g.title}</b></span></span>`; }).join(''); }
+    { const ring = $('#lring');   // game cards lying ON the moving grid floor, riding it toward the viewer at the grid's own speed
+      const LANES = [9, 24, 76, 91, 38, 62, 16, 84, 50, 31, 69], N = 22;   // lane = screen x %; the floor plane is 220 % wide (-60 % … 160 %)
+      if (ring) ring.innerHTML = Array.from({ length: N }, (_, i) => { const g = window.GAMES[(i * 5) % window.GAMES.length], x = 27.27 + LANES[i % LANES.length] * .4545;
+        return `<span class="rc" style="--x:${x.toFixed(2)}%;--c:${g.color};--k:${i}"><span class="rf"><img src="${g.hero}" alt=""><b>${g.title}</b></span></span>`; }).join('');
+      syncFloorCards(); }
     { const lr = $('#lrow'); if (lr) lr.innerHTML = ids.map((id, i) => `<span class="lh ${i % 2 ? 'b' : ''}" style="--i:${i};--c:${G(id).color}"><img src="${G(id).hero}" alt=""></span>`).join(''); }   // the login character row was removed (user 2026-12-07)
   }
   function showAuth(view) {
