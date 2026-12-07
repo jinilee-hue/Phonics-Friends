@@ -6,7 +6,7 @@ os.chdir(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
 def ver(path):
     try: return hashlib.md5(open(path, 'rb').read()).hexdigest()[:8]
     except FileNotFoundError: return None
-pat = re.compile(r'''(href|src)="((?:css/[\w.-]+\.css|js/[\w.-]+\.js|assets/shots/[\w.-]+\.webp|[a-e]\.html|index\.html|flows\.html))(\?[^"]*)?"''')
+pat = re.compile(r'''(href|src)="((?:css/[\w.-]+\.css|js/[\w.-]+\.js|assets/shots/[\w.-]+\.webp|[a-e]\.html|index\.html|flows\.html|alogin\.html))(\?[^"]*)?"''')
 for page in sorted(glob.glob('*.html')):
     s = open(page).read()
     def fix(m):
