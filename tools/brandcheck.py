@@ -14,7 +14,7 @@ PLACES = {'a': [('home', "go('home')"), ('login', "go('login')"), ('onboard', "g
           'e': [('login', "go('login')")]}
 MEASURE = """() => [...document.querySelectorAll('pf-brand')].filter(h => { const r = h.getBoundingClientRect(); return r.width && r.height && getComputedStyle(h).visibility !== 'hidden'
     && h.closest('[hidden]') === null && h.checkVisibility && h.checkVisibility(); }).map(h => {
-  const sym = h.shadowRoot.querySelector('.sym'), s = sym.getBoundingClientRect(), r = h.getBoundingClientRect();
+  const sym = h.shadowRoot.querySelector('.sym'), r = h.getBoundingClientRect(), s = sym ? sym.getBoundingClientRect() : { top: r.top, width: 0 };   // word-only logos have no symbol
   const rest = s.top - s.width * .32, peak = s.top - s.width * .5;   // friend's head at rest / at the bounce peak
   const issues = [];
   let el = h.parentElement;
@@ -25,6 +25,13 @@ MEASURE = """() => [...document.querySelectorAll('pf-brand')].filter(h => { cons
       else if (peak < a.top - 1) issues.push(`bounce peak clipped by ${name} (${Math.round(a.top - peak)}px)`);
       if (r.left < a.left - 1 || r.right > a.right + 1) issues.push(`lockup wider than ${name} (${Math.round(Math.max(a.left - r.left, r.right - a.right))}px)`); }
     el = el.parentElement; }
+  // the nearest painted box around the logo (a card / panel / bar with a background) must contain it horizontally
+  let box = h.parentElement;
+  while (box && box !== document.body) { const cs = getComputedStyle(box);
+    const painted = (cs.backgroundColor !== 'rgba(0, 0, 0, 0)' && cs.backgroundColor !== 'transparent') || cs.backgroundImage !== 'none' || cs.backdropFilter !== 'none';
+    if (painted && box.getBoundingClientRect().width < innerWidth - 4) break; box = box.parentElement; }
+  if (box && box !== document.body) { const b = box.getBoundingClientRect(), pad = 4;
+    if (r.right > b.right - pad || r.left < b.left + pad) issues.push(`sticks out of its card ${box.className && typeof box.className === 'string' ? '.' + box.className.split(' ')[0] : box.tagName} by ${Math.round(Math.max(b.left + pad - r.left, r.right - b.right + pad))}px`); }
   const p = h.parentElement.getBoundingClientRect();
   if (r.right > p.right + 2 || r.left < p.left - 2) issues.push(`overflows its box ${Math.round(Math.max(p.left - r.left, r.right - p.right))}px`);
   if (r.right > innerWidth || r.left < 0 || rest < 0) issues.push('outside viewport');

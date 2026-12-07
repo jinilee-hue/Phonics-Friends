@@ -949,3 +949,34 @@ img { display: block; -webkit-user-drag: none; }
   .vlogin .logo { position: relative; top: 8px; }
 }
 @media (max-aspect-ratio: 3/2) and (min-height: 600px) { .top > .brand { top: 8px; } }
+
+/* Phonics Friends wordmark colours for this 시안: white + the neon gradient */
+:root { --pf-ink: var(--text); --pf-acc: transparent; --pf-acc-bg: var(--neon); --pf-acc-sh: none; --pf-acc-filter: drop-shadow(0 0 6px var(--violet-a)); }
+
+:root { --pf-font: var(--font); --pf-weight: 900; --pf-ls: .045em; --pf-tt: uppercase; }   /* arcade caps like the old PHONICS ARCADE mark */
+
+/* login stage: a tilted ring of game cards orbiting behind the centred login (user 2026-12-07 "b안 로그인에 모션 다른거" —
+   refs: Switch fun-games card fan, XNFT curved gallery, Looksrare card ribbon). The ring is 3D CSS; the login card stays on top. */
+.lring { position: absolute; inset: 0; z-index: 1; overflow: hidden; pointer-events: none; perspective: calc(var(--u) * 150); perspective-origin: 50% 38%;
+  --cw: calc(var(--u) * 15); --ch: calc(var(--u) * 20); --R: calc(var(--u) * 66); }
+.lring-tilt { position: absolute; left: 50%; top: 54%; width: 0; height: 0; transform-style: preserve-3d; transform: rotateX(-13deg) rotateZ(-7deg); }
+.lring-spin { position: absolute; transform-style: preserve-3d; animation: ringspin 46s linear infinite; }
+@keyframes ringspin { from { transform: rotateY(0deg); } to { transform: rotateY(-360deg); } }
+.rc { position: absolute; left: calc(var(--cw) * -.5); top: calc(var(--ch) * -.5); width: var(--cw); height: var(--ch); transform-style: preserve-3d;
+  transform: rotateY(var(--a)) translateZ(var(--R)); }
+.rf { position: absolute; inset: 0; border-radius: calc(var(--u) * 2); display: flex; align-items: flex-end; padding: calc(var(--u) * 1.2); backface-visibility: hidden; -webkit-backface-visibility: hidden;
+  background: linear-gradient(165deg, color-mix(in srgb, var(--c) 62%, var(--text)), var(--c) 55%, color-mix(in srgb, var(--c) 70%, var(--ink)));
+  box-shadow: inset 0 0 0 calc(var(--u) * .3) var(--w35), 0 0 calc(var(--u) * 3) color-mix(in srgb, var(--c) 55%, transparent); }
+.rf.rk { transform: rotateY(180deg); background: linear-gradient(165deg, color-mix(in srgb, var(--c) 55%, var(--ink)), color-mix(in srgb, var(--c) 35%, var(--ink))); }
+.rf.rk img { opacity: .55; }
+.rf img { position: absolute; left: 6%; bottom: 26%; width: 88%; height: 82%; object-fit: contain; object-position: 50% 100%; filter: drop-shadow(0 calc(var(--u) * .6) calc(var(--u) * .6) var(--shadow)); }
+.rf b { position: relative; font-family: var(--font); font-weight: 900; font-size: calc(var(--u) * 1.9); line-height: 1.05; color: var(--text); text-shadow: 0 1px 4px var(--shadow); }
+.rf::after { content: ''; position: absolute; inset: 0; border-radius: inherit; background: linear-gradient(120deg, transparent 40%, var(--w20) 50%, transparent 60%); }
+.vlogin .lcenter { z-index: 2; }
+.vlogin .lcard { background: color-mix(in srgb, var(--card-solid) 86%, transparent); }
+@media (prefers-reduced-motion: reduce) { .lring-spin { animation: none; } }
+@media (max-aspect-ratio: 3/2) and (min-height: 600px) { .lring { --R: calc(var(--u) * 58); } }
+@media (orientation: landscape) and (max-height: 500px) and (pointer: coarse) {
+  .lring { --cw: calc(var(--u) * 13); --ch: calc(var(--u) * 17); --R: calc(var(--u) * 76); perspective-origin: 50% 30%; }
+  .lring-tilt { top: 62%; }
+}

@@ -631,3 +631,11 @@ input { font: inherit; color: inherit; user-select: text; -webkit-user-select: t
   #brand pf-brand { --s: 34px; } #brand { position: relative; top: 9px; }
   .otop .brand pf-brand { --s: 32px; } .otop .brand { position: relative; top: 7px; }
 }
+
+/* Phonics Friends wordmark colours for this 시안 */
+:root { --pf-ink: var(--ink); --pf-acc: var(--kid-nunu); }
+
+:root { --pf-font: var(--font); --pf-weight: 800; --pf-ls: -.025em; }   /* logo type = A's Outfit */
+
+/* login card: the Outfit 800 lockup at 84 px was wider than the card */
+.lword pf-brand { --s: 62px; }

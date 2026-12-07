@@ -4,7 +4,9 @@
    It is a web component with Shadow DOM, so no page CSS (.logo img, .brand i, …) can reach inside it.
      <pf-brand kind="lock|sym|word" size="64" tone="light|dark|pop" word="30"></pf-brand>
      or any element with data-brand / data-size / data-tone / data-word → Brand.render() puts a <pf-brand> inside it.
-   size = symbol px (word size defaults to half of it). The friends pop up to ~30% of size above the tile — leave room.
+   size = symbol px (word size defaults to half of it). Word colours per 시안: set --pf-ink (Phonics) / --pf-acc (Friends) on the page;
+   for a gradient Friends set --pf-acc: transparent + --pf-acc-bg: <gradient> (+ --pf-acc-sh: none).
+   Type per 시안: --pf-font, --pf-weight, --pf-ls (letter-spacing), --pf-tt (text-transform), --pf-fs (font-style); the font must be loaded by the page. The friends pop up to ~30% of size above the tile — leave room.
    Motion stops under prefers-reduced-motion (Bobo stays out). */
 window.Brand = (() => {
   const FR = [
@@ -30,27 +32,30 @@ window.Brand = (() => {
     filter: drop-shadow(0 calc(var(--s) * .025) calc(var(--s) * .03) rgba(0, 0, 0, .28)); pointer-events: none; user-select: none; -webkit-user-drag: none;
     animation: rise ${T}s cubic-bezier(.3, .7, .4, 1) infinite; animation-delay: calc((var(--i) - 3) * ${T / 3}s); }
   .out { position: absolute; inset: 0; clip-path: inset(-200% -60% 100% -60%); pointer-events: none; }   /* only the part above the tile's top edge */
-  /* each friend: up at 0–11 %, idles, ducks back down at 29–33 % — the next one starts rising at 33.3 %, the tile colour switches right then */
+  /* each friend: pops up at 0–11 %, idles, then ducks slowly (30–37 %) while the next friend is already popping up at 33.3 %,
+     drawn on top — the tile is never empty (user 2026-12-07: "내려올때 틀이 다 보이는데") */
   @keyframes rise {
-    0% { transform: translateY(112%); }
+    0% { transform: translateY(112%); z-index: 3; }
     4% { transform: translateY(-16%) scale(.93, 1.08); }
     7% { transform: translateY(3%) scale(1.07, .93); }
     9.5% { transform: translateY(-2%) scale(.99, 1.01); }
     11% { transform: translateY(0); }
     19% { transform: translateY(-4%); }
     26% { transform: translateY(0); }
-    29% { transform: translateY(-7%) scale(.97, 1.03); }
-    33.3%, 100% { transform: translateY(112%) scale(1); } }
-  @keyframes bg { 0%, 33.3% { opacity: 1; } 35%, 99.4% { opacity: 0; } 100% { opacity: 1; } }
+    30% { transform: translateY(-6%) scale(.97, 1.03); z-index: 3; animation-timing-function: cubic-bezier(.55, 0, .8, .45); }
+    31% { z-index: 1; }
+    37.5%, 100% { transform: translateY(112%) scale(1); z-index: 1; } }
+  @keyframes bg { 0%, 33.25% { opacity: 1; } 33.45%, 99.85% { opacity: 0; } 100% { opacity: 1; } }   /* near-instant switch: a crossfade of two hues turned the tile grey */
   @keyframes land { 0%, 10%, 100% { transform: none; } 4% { transform: scale(1.04, .95); } 7% { transform: scale(.98, 1.02); } }
   @keyframes drift { from { transform: translateY(0) rotate(-8deg); opacity: 0; } 20% { opacity: 1; } 80% { opacity: 1; } to { transform: translateY(calc(var(--s) * -1.3)) rotate(8deg); opacity: 0; } }
-  .word { display: block; font-size: var(--w); font-family: 'Fredoka', 'Baloo 2', 'Pretendard', system-ui, sans-serif; font-weight: 700; line-height: 1; letter-spacing: -.01em; white-space: nowrap; color: var(--ink); }
-  .word em { font-style: normal; color: var(--acc); }
+  .word { display: block; font-size: var(--w); font-family: var(--pf-font, 'Fredoka', 'Baloo 2', 'Pretendard', system-ui, sans-serif); font-weight: var(--pf-weight, 700);
+    line-height: 1; letter-spacing: var(--pf-ls, -.01em); text-transform: var(--pf-tt, none); font-style: var(--pf-fs, normal); white-space: nowrap; color: var(--ink); }   /* type per 시안: --pf-font/-weight/-ls/-tt/-fs */
+  .word em { font-style: normal; color: var(--pf-acc, var(--acc)); background: var(--pf-acc-bg, none); -webkit-background-clip: text; background-clip: text; text-shadow: var(--pf-acc-sh, var(--pf-sh, var(--sh))); filter: var(--pf-acc-filter, none); }
   :host([tone="light"]), :host(:not([tone])) { --ink: #1b2a4a; --acc: #ff7a2e; --sh: 0 .07em 0 rgba(27, 42, 74, .12); }
   :host([tone="dark"]) { --ink: #ffffff; --acc: #ffa766; --sh: 0 .07em 0 rgba(0, 0, 0, .35); }
   :host([tone="pop"]) { --ink: #1b2a4a; --acc: #ff6a1f;
     --sh: .045em 0 0 #fff, -.045em 0 0 #fff, 0 .045em 0 #fff, 0 -.045em 0 #fff, .033em .033em 0 #fff, -.033em .033em 0 #fff, .033em -.033em 0 #fff, -.033em -.033em 0 #fff, 0 .12em 0 rgba(27, 42, 74, .25); }
-  .word { text-shadow: var(--sh); }
+  .word { color: var(--pf-ink, var(--ink)); text-shadow: var(--pf-sh, var(--sh)); }
   @media (prefers-reduced-motion: reduce) {
     .tile, .bg, .ch, .l { animation: none !important; }
     .bg.f0 { opacity: 1; } .ch.f0 { transform: none; } }`;

@@ -138,7 +138,7 @@
     $('#vLogin').innerHTML = `
       <div class="lg">
         <div class="lg-art"><img src="assets/chars/friends.webp" alt="Bobo, Tata, Nunu"></div>
-        <h1 class="lg-brand">${window.Brand ? Brand.lock(60, 'light') : 'Phonics Friends'}</h1>
+        <h1 class="lg-brand">${window.Brand ? Brand.word(32, 'light') : 'Phonics Friends'}</h1>
         <p class="lg-sub">부모님과 함께하는 파닉스 홈러닝</p>
         <div class="lg-form">
           <label class="field">${ic('user', 's20')}<input id="lgId" type="text" placeholder="학부모 아이디" aria-label="학부모 아이디" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="40"></label>

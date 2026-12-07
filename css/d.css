@@ -23,13 +23,13 @@
   /* the blue header band of the sheets */
   --band1: #1c9a88; --band2: #34bfab; --band-deep: #127566;   /* popup / panel header + accents = the Together-card mint (user 2026-12-07) */
   /* buttons */
-  --b1: #4aa3ff; --b2: #1668c9; --b-edge: #0f4e9e;          /* primary blue (white 5.4:1 at the bottom) */
+  --b1: #3fc9b3; --b2: #138577; --b-edge: #0d5f55;          /* primary buttons = popup mint (user 2026-12-07 "파란색 버튼들을 민트로"); white on #138577 = 4.5:1 */
   --a1: #ffd24d; --a2: #ffa01c; --a-edge: #c46a00; --a-ink: #4a2600;   /* warm — BUY · WEAR · COLLECT (6.6:1) */
   --hot: #ef4f8b; --hot-edge: #b8305f;                        /* NEW / count badges */
   /* card colours (games bring their own g.color) — kid card = character colour */
   --c-bobo: #4a7df2; --c-tata: #ff8a3d; --c-nunu: #29a9f5; --c-two: #2db7a4; --c-all: #ff9330;
   /* gauges — brand tints, no red/green meaning */
-  --s-listen: #2f8fef; --s-speak: #1668c9; --s-letter: #6cb8ff;
+  --s-listen: #1c9a88; --s-speak: #127566; --s-letter: #5ed1be;   /* report gauges follow the mint family */
   --cf1: #ffd24d; --cf2: #ff5f9c; --cf3: #2db7a4; --cf4: #ffffff; --cf5: #8b5cf0;   /* confetti */
   --kakao: #fee500; --kakao-ink: #191600; --apple: #111111; --apple-ink: #ffffff;
   /* alpha steps */
@@ -821,3 +821,28 @@ button.pill:active { transform: translateY(calc(var(--u) * .4)); }
 /* shared Phonics Friends logo (js/brand.js) */
 .pflogo { margin: calc(var(--u) * 4) 0 0; align-self: center; animation: pop .6s cubic-bezier(.2, 1.5, .4, 1); }   /* room above for the popping friend */
 @media (orientation: landscape) and (max-height: 500px) and (pointer: coarse) { .pflogo pf-brand { --s: 60px; } }
+
+/* Phonics Friends wordmark colours for this 시안: navy + the popup mint (white sticker outline from tone=pop) */
+:root { --pf-ink: var(--on-ground); --pf-acc: var(--band1); }
+
+/* login: one centred stack — logo, then the card (user 2026-12-07: "d안에 로그인도 가운데 오게"); the game-card collage is gone */
+.login { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: calc(var(--u) * 2.4); }
+.login .lhero { height: auto; align-items: center; gap: 0; }
+.login .lcol { display: none; }
+.login .lcard { width: min(calc(var(--u) * 60), 92vw); align-self: center; }
+.login .pflogo pf-brand { --s: calc(var(--u) * 11); }
+@media (orientation: landscape) and (max-height: 500px) and (pointer: coarse) {
+  .login { gap: 6px; padding-block: 6px; }
+  .pflogo { margin-top: 14px; }
+  .pflogo pf-brand { --s: 44px; }
+  .login .lcard { width: min(600px, 92vw); }
+}
+
+/* popup / panel headers = white (user 2026-12-07: "팝업들 header에 민트 컬러는 흰색으로"); mint stays as the small chevron mark */
+.shead { background: var(--white); color: var(--ink); box-shadow: inset 0 -1px 0 var(--line); }
+.shead h2 { color: var(--ink); text-shadow: none; }
+.shead .chev { background: var(--band1); color: var(--white); }
+.shead .close { background: var(--paper2); color: var(--ink); border-color: var(--line); }
+.shead b, .shead .cnt { color: var(--ink-soft); }
+
+:root { --pf-font: var(--display); --pf-weight: 400; --pf-ls: .03em; --pf-fs: italic; }   /* Lilita One italic like the DRESS UP / sheet headers */

@@ -760,3 +760,11 @@ img { display: block; -webkit-user-drag: none; }
 .lbrandlock { margin: 0 0 calc(var(--u) * .6); }
 @media (orientation: landscape) and (max-height: 500px) and (pointer: coarse) { .lbrandlock { grid-row: 1 / 3; } .rbrand { margin: 4px 0 10px; } }
 @media (orientation: landscape) and (max-height: 500px) and (pointer: coarse) { .rbrand pf-brand { --s: 42px; } .rbrand { margin-top: 12px; } }
+
+/* Phonics Friends wordmark colours for this 시안: deep indigo + violet→pink */
+:root { --pf-ink: #2c2a72; --pf-acc: transparent; --pf-acc-bg: linear-gradient(90deg, var(--acc2), var(--pink)); --pf-acc-sh: none; }
+
+:root { --pf-font: var(--font); --pf-weight: 800; --pf-ls: -.03em; }   /* logo type = C's Plus Jakarta Sans */
+/* logo fit: the Plus Jakarta lockup must stay inside the login glass card; the rail tile inside the phone rail */
+.lbrandlock pf-brand { --s: 64px; }
+@media (orientation: landscape) and (max-height: 500px) and (pointer: coarse) { .rbrand pf-brand { --s: 34px; } }

@@ -695,4 +695,9 @@ body.phone .player-back { left: env(safe-area-inset-left); top: 50%; }
 }
 
 /* shared Phonics Friends logo (js/brand.js) */
-.lg-brand { margin: 0; display: flex; justify-content: center; }
+.lg-brand { margin: 16px 0 0; display: flex; justify-content: center; }   /* wordmark only — the friends art sits right above it */
+
+/* Phonics Friends wordmark colours for this 시안 */
+:root { --pf-ink: var(--text-1); --pf-acc: var(--brand); }
+
+:root { --pf-font: var(--font); --pf-weight: 800; --pf-ls: -.035em; }   /* logo type = E's Pretendard */

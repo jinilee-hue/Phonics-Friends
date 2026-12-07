@@ -212,7 +212,10 @@
   let authView = null, authT = 0, pickT = 0, newKidId = null;
   function renderLoginRow() {
     const ids = ['phonics-run', 'eye-catch', 'magic-block', 'croco', 'toy-catch', 'puzzle', 'phonics-match', 'ring-ding-dong'];
-    $('#lrow').innerHTML = ids.map((id, i) => `<span class="lh ${i % 2 ? 'b' : ''}" style="--i:${i};--c:${G(id).color}"><img src="${G(id).hero}" alt=""></span>`).join('');
+    { const ring = $('#lring'), N = 16;   // a ring of game cards slowly orbiting behind the login card (refs: Switch card fan, curved NFT gallery, card-ribbon pin)
+      if (ring) ring.innerHTML = Array.from({ length: N }, (_, i) => { const g = window.GAMES[i % window.GAMES.length];
+        return `<span class="rc" style="--a:${(i * 360 / N).toFixed(2)}deg;--c:${g.color}"><span class="rf"><img src="${g.hero}" alt=""><b>${g.title}</b></span><span class="rf rk"><img src="${g.hero}" alt=""></span></span>`; }).join(''); }   // front + back face, so cards on the far side never show mirrored titles
+    { const lr = $('#lrow'); if (lr) lr.innerHTML = ids.map((id, i) => `<span class="lh ${i % 2 ? 'b' : ''}" style="--i:${i};--c:${G(id).color}"><img src="${G(id).hero}" alt=""></span>`).join(''); }   // the login character row was removed (user 2026-12-07)
   }
   function showAuth(view) {
     clearTimeout(authT); sheetName = null; closeSheet();   // plain close: no onboarding side effects
