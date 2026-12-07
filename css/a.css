@@ -639,3 +639,19 @@ input { font: inherit; color: inherit; user-select: text; -webkit-user-select: t
 
 /* login card: the Outfit 800 lockup at 84 px was wider than the card */
 .lword pf-brand { --s: 62px; }
+
+/* login fan: cards float a little; hover (or tap) lifts the card and turns it to show the game's title screen
+   (user 2026-12-07: "로그인 카드 모션도 마우스 hover시 살짝 커지면서 뒤집힌다던가") */
+.fan .fcard { pointer-events: auto; cursor: pointer; perspective: calc(var(--fu) * 120); animation: fanIn .9s var(--ease) backwards, fanBob 5s ease-in-out infinite;
+  animation-delay: calc(var(--d) * 70ms + 120ms), calc(var(--d) * -.6s); }
+@keyframes fanBob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(calc(var(--fu) * -1.4)); } }
+.fcard .flip { position: absolute; inset: 0; transform-style: preserve-3d; transition: transform .7s cubic-bezier(.2, 1.25, .35, 1); }
+.fcard .face { backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+.fcard .face.back { transform: rotateY(180deg); }
+.fcard .face.back .shot { position: absolute; left: 7%; right: 7%; top: 7%; width: 86%; aspect-ratio: 16 / 10; object-fit: cover; border-radius: 6cqw; box-shadow: 0 1.4cqw 3cqw var(--shade2); }
+.fcard:hover, .fcard.turned { z-index: 80 !important; }
+.fcard:hover .flip, .fcard.turned .flip { transform: scale(1.12) rotateY(180deg); }
+@media (hover: none) { .fcard:hover .flip { transform: none; } .fcard.turned .flip { transform: scale(1.12) rotateY(180deg); } }
+@media (prefers-reduced-motion: reduce) { .fan .fcard { animation: none; } .fcard .flip { transition: none; } }
+/* the logo friend jumps ~64 % of the symbol above it — 4:3 tablets need a little more room above the header logo */
+@media (max-aspect-ratio: 3/2) and (min-height: 600px) { #brand { position: relative; top: 6px; } }

@@ -846,3 +846,6 @@ button.pill:active { transform: translateY(calc(var(--u) * .4)); }
 .shead b, .shead .cnt { color: var(--ink-soft); }
 
 :root { --pf-font: var(--display); --pf-weight: 400; --pf-ls: .03em; --pf-fs: italic; }   /* Lilita One italic like the DRESS UP / sheet headers */
+
+/* no divider under the login card title (user 2026-12-07: "학부모 로그인 밑에 라인은 삭제해") */
+.lcard .shead { box-shadow: none; }

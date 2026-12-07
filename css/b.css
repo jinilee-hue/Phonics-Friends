@@ -943,12 +943,12 @@ img { display: block; -webkit-user-drag: none; }
 .top > .brand pf-brand, .ktop .brand pf-brand { --s: 40px; }
 .top > .brand, .ktop .brand { position: relative; top: 5px; }
 @media (orientation: landscape) and (max-height: 500px) and (pointer: coarse) {
-  .top > .brand pf-brand, .ktop .brand pf-brand { --s: 28px; }
-  .top > .brand, .ktop .brand { top: 7px; }
+  .top > .brand pf-brand, .ktop .brand pf-brand { --s: 26px; }
+  .top > .brand, .ktop .brand { top: 10px; }
   .vlogin .logo pf-brand { --s: 46px; }
   .vlogin .logo { position: relative; top: 8px; }
 }
-@media (max-aspect-ratio: 3/2) and (min-height: 600px) { .top > .brand { top: 8px; } }
+@media (max-aspect-ratio: 3/2) and (min-height: 600px) { .top > .brand { top: 14px; } }
 
 /* Phonics Friends wordmark colours for this 시안: white + the neon gradient */
 :root { --pf-ink: var(--text); --pf-acc: transparent; --pf-acc-bg: var(--neon); --pf-acc-sh: none; --pf-acc-filter: drop-shadow(0 0 6px var(--violet-a)); }

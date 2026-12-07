@@ -641,10 +641,14 @@
   function renderFan() {
     $('#fan').innerHTML = FAN.map(([id, a], i) => {
       const g = G(id), [, name] = nameParts(g);
-      return `<div class="fcard" data-a="${a}" style="--d:${i}"><div class="face" style="${faceStyle(g)}"><img class="hero" src="${g.hero}" alt="" draggable="false"><span class="shine"></span><div class="ctext"><b>${name}</b></div></div></div>`;
+      return `<div class="fcard" data-a="${a}" style="--d:${i}"><div class="flip"><div class="face" style="${faceStyle(g)}"><img class="hero" src="${g.hero}" alt="" draggable="false"><span class="shine"></span><div class="ctext"><b>${name}</b></div></div>`
+        + `<div class="face back" style="${faceStyle(g)}"><img class="shot" src="${g.img}" alt="" draggable="false"><div class="ctext"><b>${name}</b></div></div></div></div>`;
     }).join('');
     layoutFan();
   }
+  // touch: a tap on a fan card turns it (hover does it with a mouse)
+  document.addEventListener('pointerup', e => { const c = e.target.closest && e.target.closest('.fcard'); if (!c || e.pointerType === 'mouse') return;
+    c.classList.toggle('turned'); });   // fcard-tap
   function layoutFan() {                           // cards on an arc around a pivot below the login card, outer cards on top, kept inside the canvas
     const W = canvas.clientWidth / U, H = canvas.clientHeight / U, k = Math.max(.7, Math.min(1.12, H / 100)), R = 94, P = 84;
     const amax = Math.max(...FAN.map(f => Math.abs(f[1]))) * Math.PI / 180;
