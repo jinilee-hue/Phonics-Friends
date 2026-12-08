@@ -8,9 +8,9 @@
 <style>
   @font-face { font-family: 'Baloo 2'; src: url('assets/fonts/Baloo2.woff2') format('woff2'); font-weight: 400 800; }
   :root {
-    --bg: #f4f2ee; --card: #ffffff; --ink: #20263a; --soft: #6b7186; --line: #e4e1da; --chip: #f0eee9;
+    --bg: #e6effc; --card: #ffffff; --ink: #20263a; --soft: #62708a; --line: #d6e1f2; --chip: #eef3fb;   /* light sky blue page (user 2026-12-08: 배경 다른색) */
     --a: #ff5f9c; --b: #12131f; --c: #8f7cf6; --d: #5b4fe0; --e: #2f5bff; --on: #ffffff;
-    --shadow: 0 1px 0 var(--line), 0 10px 30px rgba(30, 30, 50, .07);
+    --shadow: 0 1px 0 var(--line), 0 10px 30px rgba(30, 60, 120, .08);
   }
   * { box-sizing: border-box; }
   body { margin: 0; background: var(--bg); color: var(--ink); font-family: 'Pretendard', 'Apple SD Gothic Neo', system-ui, sans-serif; }
@@ -73,7 +73,7 @@
     <h1><span data-brand="lock" data-size="64" data-tone="light"></span><span class="h1t">시안 5종</span></h1>
     <p>파닉스 게임 9개를 집에서 하는 가정학습 앱. 게임 런처형 4종(A·B·C·D)은 받은 레퍼런스마다 하나씩 화면 구조와 톤을 다르게 만들었고, E는 부모 폰에서 계획해 아이에게 넘겨주는 안입니다. 게임은 배포된 실제 게임이 앱 안에서 열립니다.</p>
     <div class="games" id="games"></div>
-    <a class="flowlink" href="flows.html?v=02ef5080"><svg viewBox="0 0 24 24"><path d="M4 12h12M12 6l6 6-6 6"/></svg>다섯 시안 흐름 한눈에 보기 · 로그인부터 게임까지</a>
+    <a class="flowlink" href="flows.html?v=f3d018b1"><svg viewBox="0 0 24 24"><path d="M4 12h12M12 6l6 6-6 6"/></svg>다섯 시안 흐름 한눈에 보기 · 로그인부터 게임까지</a>
     <a class="flowlink alt" href="brand.html"><svg viewBox="0 0 24 24"><path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.4 6.7 19.4l1.2-6L3.4 9.3l6-.7z"/></svg>공통 로고 Phonics Friends</a>
   </header>
 
@@ -87,7 +87,7 @@
       <div class="body">
         <span class="tag">A</span>
         <h2>Character Cards · 캐릭터 카드<small>탐색형 — 게임 캐릭터 카드를 넘기며 고름</small></h2>
-        <p class="lead">흰 캔버스에 게임별 색 카드, 게임 캐릭터가 카드 위로 튀어나옵니다. 끌어서 넘기고, 카드를 누르면 커지며 타이틀 화면과 PLAY. 아래 TODAY 줄에 오늘의 3판. 로그인은 게임 카드 부채 앞의 흰 카드.</p>
+        <p class="lead">흰 캔버스에 게임별 색 카드, 게임 캐릭터가 카드 위로 튀어나옵니다. 끌어서 넘기고, 카드를 누르면 커지며 타이틀 화면과 PLAY. 아래 TODAY 줄에 오늘의 3판. 로그인은 왼쪽에서 게임 카드 9장이 3D로 돌고(마우스 오른쪽일수록 빠르게) 오른쪽에 흰 로그인 카드.</p>
         <dl><dt>기기</dt><dd>태블릿 가로</dd><dt>스타일</dt><dd>화이트 프리미엄 — 게임 색 카드 + 캐릭터 누끼, 로고 글꼴 Outfit</dd><dt>참고</dt><dd>Disney Characters 카드 캐러셀</dd></dl>
         <div class="btns">
           <a class="btn main" href="a.html?reset&v=8e42fe15"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z"/></svg>로그인부터 보기</a>
@@ -164,7 +164,7 @@
 
   <section class="cmp">
     <h3>한눈에 비교</h3>
-    <table><thead><tr><th></th><th class="a"><span>A</span> 카드</th><th class="b"><span>B</span> 네온</th><th class="c"><span>C</span> 글래스</th><th class="d"><span>D</span> 캐릭터</th><th class="e"><span>E</span> 부모</th></tr></thead><tbody><tr><th>레퍼런스</th><td>Disney 카드 캐러셀</td><td>다크 게임 스토어</td><td>글래스 음악앱</td><td>래비드 캐릭터 화면</td><td>서비스 앱</td></tr><tr><th>고르는 방식</th><td>캐릭터 카드 넘기기</td><td>오늘의 게임 + 인기 목록</td><td>재생목록 ⏮ ▶ ⏭</td><td>오늘의 게임 카드 1·2·3</td><td>부모가 넘겨줌</td></tr><tr><th>보상</th><td>도장 · 색종이</td><td>네온 연출 · 스티커</td><td>체크 · 스티커 토스트</td><td>SURPRISE 아이템 → 꾸미기</td><td>부모 홈 체크</td></tr><tr><th>톤</th><td>화이트 + 게임 색</td><td>다크 네온</td><td>라벤더 글래스</td><td>노랑 단색 + 민트</td><td>흰 카드 + 파랑</td></tr><tr><th>로그인</th><td>게임 카드 부채 + 흰 카드</td><td>가운데 카드 + 흐르는 네온 바닥 위 카드</td><td>떠다니는 게임 타일 + 유리 카드</td><td>노랑 바탕 가운데 카드</td><td>세 친구 그림 + 글자 로고</td></tr><tr><th>로고 글꼴</th><td>Outfit</td><td>Outfit 대문자 · 네온</td><td>Plus Jakarta</td><td>Lilita 기울임 · 민트</td><td>Pretendard</td></tr><tr><th>2인 게임</th><td>2P 필터 칩</td><td>POPULAR 목록</td><td>Together 카테고리</td><td>Together 카드</td><td>함께 탭</td></tr></tbody></table>
+    <table><thead><tr><th></th><th class="a"><span>A</span> 카드</th><th class="b"><span>B</span> 네온</th><th class="c"><span>C</span> 글래스</th><th class="d"><span>D</span> 캐릭터</th><th class="e"><span>E</span> 부모</th></tr></thead><tbody><tr><th>레퍼런스</th><td>Disney 카드 캐러셀</td><td>다크 게임 스토어</td><td>글래스 음악앱</td><td>래비드 캐릭터 화면</td><td>서비스 앱</td></tr><tr><th>고르는 방식</th><td>캐릭터 카드 넘기기</td><td>오늘의 게임 + 인기 목록</td><td>재생목록 ⏮ ▶ ⏭</td><td>오늘의 게임 카드 1·2·3</td><td>부모가 넘겨줌</td></tr><tr><th>보상</th><td>도장 · 색종이</td><td>네온 연출 · 스티커</td><td>체크 · 스티커 토스트</td><td>SURPRISE 아이템 → 꾸미기</td><td>부모 홈 체크</td></tr><tr><th>톤</th><td>화이트 + 게임 색</td><td>다크 네온</td><td>라벤더 글래스</td><td>노랑 단색 + 민트</td><td>흰 카드 + 파랑</td></tr><tr><th>로그인</th><td>3D 회전 카드 + 오른쪽 흰 카드</td><td>가운데 카드 + 흐르는 네온 바닥 위 카드</td><td>떠다니는 게임 타일 + 유리 카드</td><td>노랑 바탕 가운데 카드 + 위아래로 흐르는 게임 카드 벽</td><td>세 친구 그림 + 글자 로고</td></tr><tr><th>로고 글꼴</th><td>Outfit</td><td>Outfit 대문자 · 네온</td><td>Plus Jakarta</td><td>Lilita 기울임 · 민트</td><td>Pretendard</td></tr><tr><th>2인 게임</th><td>2P 필터 칩</td><td>POPULAR 목록</td><td>Together 카테고리</td><td>Together 카드</td><td>함께 탭</td></tr></tbody></table>
     <ul class="notes">
       <li>공통 흐름: 로그인 → 아이 선택(아이마다 기록 따로) → 첫 사용 가이드 → 홈. 부모님 센터(2초 잠금) = 설정 · 사용 가이드 · 게임 설명 · 자주 묻는 질문. 게임은 상단바 없이 화면 전체로 열리고, 게임의 나가기 버튼이나 뒤로 가기로 앱에 돌아와요(나가기가 없는 Run·Word Mashup은 위 가운데 작은 손잡이 → HOME).</li>
       <li>공통: 아이 화면 글자는 영어 + 아이콘, 부모 화면은 한국어 · 튜터는 목소리만(말풍선 없음) · 주는 월~금 · 부모 영역은 2초 누르기 잠금 · 오늘의 3판 = Toy Catch → Puzzle → Run.</li>
