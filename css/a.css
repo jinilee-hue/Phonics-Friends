@@ -272,18 +272,19 @@ input { font: inherit; color: inherit; user-select: text; -webkit-user-select: t
 .fan { position: absolute; z-index: 1; left: calc((100cqw - var(--lw) - var(--lr)) / 2); top: 52%; width: 0; height: 0;
   perspective: calc(var(--fu) * 160); pointer-events: none; animation: ringIn 1s var(--ease) .1s backwards; }
 @keyframes ringIn { from { opacity: 0; translate: 0 calc(var(--fu) * 6); } }
-.aspin { position: absolute; left: 0; top: 0; transform-style: preserve-3d; animation: aspin 40s linear infinite; }
-@keyframes aspin { from { transform: rotateY(0deg); } to { transform: rotateY(-360deg); } }
+.aspin { position: absolute; left: 0; top: 0; transform-style: preserve-3d; }   /* turned by js/a.js: speed follows the mouse (left slow, right fast) */
 .afloor { position: absolute; left: calc(var(--fu) * -42); top: calc(var(--fu) * 16); width: calc(var(--fu) * 84); height: calc(var(--fu) * 12); border-radius: 50%;
   background: radial-gradient(closest-side, var(--shade), transparent); }
-.fcard { position: absolute; left: calc(var(--fu) * -12); top: calc(var(--fu) * -12.7); width: calc(var(--fu) * 24); height: calc(var(--fu) * 25.4);
-  transform: rotateY(var(--a)) translateZ(calc(var(--fu) * 36)); backface-visibility: hidden; -webkit-backface-visibility: hidden; }   /* hides on the far side of the ring */
-/* inside the turning ring the card (not its face) is the size container for the face's cq units: a container face made Chrome clip the
-   hero at the card top. The coloured shadow sits under the face. */
-.fcard { container-type: inline-size; transition: translate .4s cubic-bezier(.2, 1.4, .4, 1); }
-.fcard .face { container-type: normal; box-shadow: none; }
+/* Chrome draws each turning card as one layer and sometimes cuts off whatever sticks out of that layer's box (heroes above or beside the
+   card). So the turning box (.fcard) is big enough to hold the hero — room above and at the sides — and the card itself (.fbody) sits at
+   its bottom; .fbody is the size container for the face's cq units. */
+.fcard { position: absolute; left: calc(var(--fu) * -15); top: calc(var(--fu) * -30.7); width: calc(var(--fu) * 30); height: calc(var(--fu) * 49.4);
+  transform: rotateY(var(--a)) translateZ(calc(var(--fu) * 36)); backface-visibility: hidden; -webkit-backface-visibility: hidden;   /* hides on the far side */
+  transition: translate .4s cubic-bezier(.2, 1.4, .4, 1); }
+.fbody { position: absolute; left: calc(var(--fu) * 3); top: calc(var(--fu) * 18); width: calc(var(--fu) * 24); height: calc(var(--fu) * 25.4); container-type: inline-size; }
+.fbody .face { container-type: normal; box-shadow: none; }
 .fcard .hero { animation: float 3.6s ease-in-out infinite; animation-delay: calc(var(--d) * -.45s); }
-.fcard::before { content: ''; position: absolute; inset: 0; border-radius: 9% / 8.6%;
+.fbody::before { content: ''; position: absolute; inset: 0; border-radius: 9% / 8.6%;
   box-shadow: 0 calc(var(--fu) * 2) calc(var(--fu) * 3.6) calc(var(--fu) * -1) color-mix(in srgb, var(--c) 70%, transparent); }
 .lcard { position: absolute; z-index: 20; left: auto; right: var(--lr); top: 50%; translate: 0 -50%; width: var(--lw); max-height: calc(100% - var(--u) * 4);
   padding: calc(var(--u) * 4.4) calc(var(--u) * 4.4) calc(var(--u) * 3.4); background: var(--white); border-radius: calc(var(--u) * 4.4);
@@ -654,10 +655,9 @@ input { font: inherit; color: inherit; user-select: text; -webkit-user-select: t
 /* login card: the Outfit 800 lockup at 84 px was wider than the card */
 .lword pf-brand { --s: 62px; }
 
-/* login ring: hover stops the ring and lifts that card a little (no flip — user 2026-12-08 "카드 뒤집는건 빼자").
+/* login ring: a card under the mouse stops the ring (js) and lifts a little (no flip — user 2026-12-08 "카드 뒤집는건 빼자").
    The lift uses translate, not a new transform: scaling the card's transform made Chrome clip the hero at the card top again. */
-.fan .fcard { pointer-events: auto; }
-.fan:hover .aspin { animation-play-state: paused; }
+.fan .fbody { pointer-events: auto; }   /* only the card itself, not the room around it */
 @media (hover: hover) { .fcard:hover { translate: 0 calc(var(--fu) * -1.6); } }
 @media (prefers-reduced-motion: reduce) { .aspin, .fan { animation: none; } .fcard { transition: none; } }
 /* phones: no room beside the two-column card — the ring steps aside, the card goes back to the middle */

@@ -641,9 +641,29 @@
   function renderFan() {
     $('#fan').innerHTML = '<i class="afloor"></i><div class="aspin">' + window.GAMES.map((g, i) => {
       const [, name] = nameParts(g);
-      return `<div class="fcard" style="--d:${i};--c:${g.color};--a:${(i * 360 / window.GAMES.length).toFixed(2)}deg"><div class="face" style="${faceStyle(g)}"><img class="hero" src="${g.hero}" alt="" draggable="false"><span class="shine"></span><div class="ctext"><b>${name}</b></div></div></div>`;
+      return `<div class="fcard" style="--d:${i};--c:${g.color};--a:${(i * 360 / window.GAMES.length).toFixed(2)}deg"><div class="fbody"><div class="face" style="${faceStyle(g)}"><img class="hero" src="${g.hero}" alt="" draggable="false"><span class="shine"></span><div class="ctext"><b>${name}</b></div></div></div></div>`;
     }).join('') + '</div>';
   }
+  // ring speed follows the mouse across the screen: far left ≈ ¼ speed, middle ≈ normal (one turn in 40 s), far right ≈ 3½×
+  // (user 2026-12-08). A card under the mouse brings the ring to a stop; touch screens keep the normal speed.
+  (() => {
+    const BASE = 9, still = matchMedia('(prefers-reduced-motion: reduce)');
+    let ang = 0, v = BASE, goal = BASE, last = 0;
+    addEventListener('pointermove', e => { if (e.pointerType !== 'mouse') return;
+      const k = Math.min(1, Math.max(0, e.clientX / innerWidth)); goal = BASE * .25 * Math.pow(14, k); });
+    document.documentElement.addEventListener('mouseleave', () => { goal = BASE; });
+    function tick(t) {
+      const dt = last ? Math.min(.05, (t - last) / 1000) : 0; last = t;
+      const fan = $('#fan'), spin = fan && fan.firstElementChild && fan.querySelector('.aspin');
+      if (spin && !$('#login').hidden && !still.matches) {
+        const want = fan.matches(':hover') ? 0 : goal;
+        v += (want - v) * Math.min(1, dt * (want ? 2.5 : 6));      // ease into the new speed, stop a bit quicker
+        ang = (ang + v * dt) % 360; spin.style.transform = `rotateY(${(-ang).toFixed(2)}deg)`;
+      }
+      requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
+  })();
   function doLogin(via) {
     const id = via === 'id' ? $('#lid').value.trim().slice(0, 40) : '';
     $('#lpw').value = ''; $('#lid').value = '';      // mock: the password is never read, kept or logged
