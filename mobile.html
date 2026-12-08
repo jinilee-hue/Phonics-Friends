@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="mobile-v" content="?v=f4136cac">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Phonics Friends 폰 화면</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+  @font-face { font-family: 'Baloo 2'; src: url('assets/fonts/Baloo2.woff2') format('woff2'); font-weight: 400 800; }
+  :root {
+    --bg: #e6effc; --card: #ffffff; --ink: #20263a; --soft: #62708a; --line: #d6e1f2; --chip: #eef3fb; --on: #ffffff;
+    --a: #ff5f9c; --b: #12131f; --c: #8f7cf6; --d: #3f8ff0;
+    --bezel: #161a24; --bezel-edge: #2b3142; --notch: #0b0d13;
+    --shadow: 0 1px 0 var(--line), 0 10px 30px rgba(30, 60, 120, .08);
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font-family: 'Pretendard', 'Apple SD Gothic Neo', system-ui, sans-serif; }
+  .wrap { max-width: 1560px; margin: 0 auto; padding: 40px 24px 64px; }
+  header { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+  header h1 { margin: 0; font: 800 36px/1.1 'Baloo 2', 'Pretendard', sans-serif; letter-spacing: -.01em; }
+  header p { margin: 8px 0 0; color: var(--soft); font-size: 15px; line-height: 1.6; }
+  .back { display: inline-flex; align-items: center; gap: 6px; height: 40px; padding: 0 14px; border-radius: 12px; background: var(--card); color: var(--ink); text-decoration: none; font-weight: 700; font-size: 14px; box-shadow: var(--shadow); }
+  svg.ic { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+  section.cc { margin-top: 28px; background: var(--card); border-radius: 22px; padding: 22px 22px 24px; box-shadow: var(--shadow); scroll-margin-top: 20px; }
+  .who { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 16px; }
+  .tag { font-weight: 800; font-size: 13px; letter-spacing: .08em; color: var(--on); border-radius: 999px; padding: 2px 10px; }
+  .cc.a .tag { background: var(--a); } .cc.b .tag { background: var(--b); } .cc.c .tag { background: var(--c); } .cc.d .tag { background: var(--d); }
+  .who b { font-size: 19px; }
+  .who small { color: var(--soft); font-size: 14px; }
+  .grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px 16px; }
+  .shot { display: flex; flex-direction: column; gap: 8px; text-decoration: none; color: var(--ink); min-width: 0; }
+  /* a phone on its side: dark bezel, camera island on the left edge */
+  .phone { position: relative; padding: 7px 7px 7px 16px; border-radius: 20px; background: var(--bezel); box-shadow: inset 0 0 0 1.5px var(--bezel-edge), 0 8px 18px rgba(20, 30, 60, .18); transition: transform .15s; }
+  .phone::before { content: ''; position: absolute; left: 5px; top: 50%; width: 5px; height: 34px; translate: 0 -50%; border-radius: 4px; background: var(--notch); }
+  .phone img { display: block; width: 100%; aspect-ratio: 844 / 390; border-radius: 13px; object-fit: cover; background: var(--chip); }
+  .shot:hover .phone { transform: translateY(-3px); }
+  .shot small { font-size: 13px; color: var(--soft); line-height: 1.4; }
+  .shot small i { font-style: normal; display: inline-grid; place-items: center; width: 20px; height: 20px; margin-right: 6px; border-radius: 50%; background: var(--ink); color: var(--on); font-size: 11.5px; font-weight: 700; }
+  /* the upright phone: only the "turn your phone" screen */
+  .shot.up { align-items: center; }
+  .shot.up .phone { padding: 14px 6px; border-radius: 22px; height: 100%; display: grid; place-items: center; }
+  .shot.up .phone::before { left: 50%; top: 5px; width: 30px; height: 5px; translate: -50% 0; }
+  .shot.up .phone img { width: auto; height: 100%; max-height: 190px; aspect-ratio: 390 / 844; border-radius: 14px; }
+  .note { margin-top: 22px; color: var(--soft); font-size: 13.5px; line-height: 1.7; }
+  @media (max-width: 1100px) { .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 620px) { .grid { grid-template-columns: minmax(0, 1fr); } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <h1>게임 런처형 4종 · 폰 화면</h1>
+      <p>폰(844×390, 가로)에서 보이는 모습입니다. 네 시안 모두 폰은 가로로 쓰고, 세로로 들면 '돌려 주세요' 화면이 나옵니다. 그림을 누르면 크게 열립니다.</p>
+    </div>
+    <a class="back" href="index.html?v=e7143601"><svg class="ic" viewBox="0 0 24 24"><path d="M15 5.5 8.5 12l6.5 6.5"/></svg>시안 비교로</a>
+  </header>
+  <div id="rows"></div>
+  <p class="note">태블릿·PC 화면은 '다섯 시안 흐름'에 있고, 폰에서는 같은 화면을 폰 전용 배치(작은 글자·간격, 두 줄 로그인 카드 등)로 줄여 보여 줍니다. A 로그인의 3D 회전 카드는 폰에서 자리가 없어 빼고 로그인 카드만 둡니다.</p>
+</div>
+<script>
+  const STEPS = ['로그인', '아이 선택', '아이 추가', '첫 사용 가이드', '홈', '학부모 센터 · 게임 설명', '게임 (전체 화면)'];
+  const ROWS = [
+    ['a', 'Character Cards · 캐릭터 카드', '흰 캔버스 + 게임 색 카드'],
+    ['b', 'Neon Arcade · 네온 아케이드', '다크 네온 로비'],
+    ['c', 'Glass Playlist · 글래스 플레이리스트', '라벤더 유리 · 재생목록'],
+    ['d', 'Character Room · 캐릭터 룸', '노랑 바탕 + 게임 카드'],
+  ];
+  const V = document.querySelector('meta[name="mobile-v"]')?.content || '';
+  document.getElementById('rows').innerHTML = ROWS.map(([k, name, sub]) => `<section class="cc ${k}" id="${k}">
+    <div class="who"><span class="tag">${k.toUpperCase()}</span><b>${name}</b><small>${sub}</small></div>
+    <div class="grid">
+      ${STEPS.map((s, i) => `<a class="shot" href="assets/mobile/${k}-${i + 1}.webp${V}" target="_blank" rel="noopener"><span class="phone"><img loading="lazy" src="assets/mobile/${k}-${i + 1}.webp${V}" alt="${s}"></span><small><i>${i + 1}</i>${s}</small></a>`).join('')}
+      <a class="shot up" href="assets/mobile/${k}-p.webp${V}" target="_blank" rel="noopener"><span class="phone"><img loading="lazy" src="assets/mobile/${k}-p.webp${V}" alt="세로로 들었을 때"></span><small>세로로 들면 · 돌려 주세요</small></a>
+    </div>
+  </section>`).join('');
+</script>
+</body>
+</html>

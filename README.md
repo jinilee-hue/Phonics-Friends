@@ -9,6 +9,7 @@
 - `index.html` 시안 비교 5종 → 런처형 `a.html` Character Cards · `b.html` Neon Arcade · `c.html` Glass Playlist · `d.html` Character Room(노랑 단색 바탕)
   / 구조가 다른 안 `e.html` Family(부모 폰 → 아이 모드, 안내 사진 `assets/family/`)
 - `flows.html` 다섯 시안을 로그인 → 아이 선택 → 아이 추가 → 첫 가이드 → 홈 → 학부모 센터 → 게임 순서로 (`tools/flows.py`로 캡처)
+- `mobile.html` 게임 런처형 A~D의 폰 화면(844×390 가로, 같은 7단계 + 세로로 들었을 때) — `tools/mobile.py`로 캡처
 - `alogin.html` A 로그인 배치·모션 시안 6종(1번 = 실제 A 화면 iframe, 3번 3D 회전 캐러셀을 A에 적용 — 비교 페이지 링크는 뺌)
 - 로고: `brand.html` 확정 로고 · `symbols.html` 심볼 후보 · `logos.html` 모션 로고 후보 · `titles.html` 타이틀 후보
 - 뺀 시안: `_archive/a-v1` · `_archive/a-v2`(게임 로비) · `_archive/b-v1`(Sound Shelf) — `<base>`로 그대로 열림
@@ -33,7 +34,7 @@ D만: `?ground=<hex>` 바탕색 바꿔 보기, 꾸미기 방에서 입은 아이
 3D 아이콘 `assets/icons` = Microsoft Fluent Emoji 3D(MIT) · 글꼴 Lilita One·Baloo 2(OFL), Fredoka·Pretendard(웹 로드).
 
 ## 확인 도구
-`tools/shots.py`(화면 캡처) · `tools/thumbs.py`(비교 페이지 썸네일) · `tools/flows.py`(흐름 캡처) · `tools/brandcheck.py`(로고 잘림·넘침) — 출력은 `~/.cache/agent-scratch/phonics-home/`.
+`tools/shots.py`(화면 캡처) · `tools/thumbs.py`(비교 페이지 썸네일) · `tools/flows.py`(흐름 캡처) · `tools/mobile.py`(폰 화면 캡처) · `tools/brandcheck.py`(로고 잘림·넘침) — 출력은 `~/.cache/agent-scratch/phonics-home/`.
 
 ## 남은 것
 - 게임 기록 연결: 게임은 각자 github.io 에 `phonics.progress` 로 저장 → 앱이 읽으려면 같은 출처에 배포하거나 postMessage 필요. 지금 진도·리포트 숫자는 샘플.

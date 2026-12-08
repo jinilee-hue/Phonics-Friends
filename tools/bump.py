@@ -24,3 +24,9 @@ _s = open('flows.html').read()
 _n = re.sub(r'<meta name="flows-v" content="[^"]*">', f'<meta name="flows-v" content="?v={_h}">', _s) if '<meta name="flows-v"' in _s \
      else _s.replace('<meta charset="utf-8">', f'<meta charset="utf-8">\n<meta name="flows-v" content="?v={_h}">', 1)
 if _n != _s: open('flows.html', 'w').write(_n); print('bumped flows images', _h)
+# mobile.html does the same for assets/mobile (phone shots of A–D, tools/mobile.py)
+if os.path.exists('mobile.html'):
+    _h = hashlib.md5(b''.join(open(f, 'rb').read() for f in sorted(glob.glob('assets/mobile/*.webp')))).hexdigest()[:8]
+    _s = open('mobile.html').read()
+    _n = re.sub(r'<meta name="mobile-v" content="[^"]*">', f'<meta name="mobile-v" content="?v={_h}">', _s)
+    if _n != _s: open('mobile.html', 'w').write(_n); print('bumped mobile images', _h)
