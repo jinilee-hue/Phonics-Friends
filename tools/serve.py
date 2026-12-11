@@ -1,5 +1,5 @@
 """Local server that tells the browser not to cache (files get renamed/rewritten often during 시안 work).
-python3 tools/serve.py [port]   (default 5320, binds 127.0.0.1, serves the Phonics-Home folder)"""
+python3 tools/serve.py [port]   (default 5320, binds 127.0.0.1, serves the Phonics-Friends folder)"""
 import http.server, os, sys
 os.chdir(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
 class NoCache(http.server.SimpleHTTPRequestHandler):

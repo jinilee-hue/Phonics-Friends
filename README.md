@@ -1,6 +1,6 @@
 # Phonics Friends · 가정학습 앱 시안
 
-파닉스 게임 9개를 집에서 하는 가정학습 앱 시안(앱 이름 Phonics Friends, 폴더·저장소 이름은 Phonics-Home). 빌드 없음.
+파닉스 게임 9개를 집에서 하는 가정학습 앱 시안(앱 이름 Phonics Friends — 폴더·저장소 이름도 Phonics-Friends, 2026-12-11까지 폴더는 Phonics-Home). 빌드 없음.
 `python3 tools/serve.py` (캐시 안 쓰는 서버, 127.0.0.1:5320) → http://127.0.0.1:5320/ (`file://` 은 게임 iframe·폰트가 막힐 수 있음).
 파일을 고치거나 이름을 바꾸면 `python3 tools/bump.py` — 모든 css/js/페이지/썸네일 링크에 `?v=<md5>`를 다시 붙인다
 (기본 http.server는 Cache-Control을 안 보내서, 이름을 바꾼 뒤 크롬이 캐시된 옛 페이지를 보여 준 적이 있음).
